@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Voyage Chicago / New-York 2026</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
@@ -56,13 +56,21 @@ header{position:relative;height:220px;overflow:hidden;display:flex;border-bottom
 .hdr-line{width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin-top:12px}
 
 /* ═══ NAV ═══ */
-.nav-wrap{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.nav-wrap{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 14px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
 .nav-wrap::-webkit-scrollbar{display:none}
-.nav-inner{display:inline-flex;gap:7px}
+.nav-inner{display:inline-flex;gap:6px;align-items:center}
+.nav-sep{width:1px;height:20px;background:rgba(201,169,110,0.25);flex-shrink:0;margin:0 5px}
+.nav-city-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:0 2px;flex-shrink:0}
+.nav-city-label.chicago{color:var(--chicago)}
+.nav-city-label.newyork{color:var(--newyork)}
 .nav-btn{
-  display:inline-block;background:var(--surface2);color:var(--text-muted);text-decoration:none;
-  padding:6px 13px;border-radius:30px;font-size:12px;font-weight:500;border:1px solid var(--border);white-space:nowrap;
+  display:inline-flex;align-items:center;
+  background:var(--surface2);color:#b0b0cc;text-decoration:none;
+  padding:8px 14px;border-radius:30px;font-size:12px;font-weight:500;
+  border:1px solid var(--border);white-space:nowrap;min-height:36px;
+  transition:background .15s,color .15s,border-color .15s;
 }
+.nav-btn:hover{background:rgba(201,169,110,0.12);color:var(--gold-light);border-color:rgba(201,169,110,0.35)}
 .nav-btn:active{background:var(--gold);color:#0e0e16;border-color:var(--gold)}
 
 /* ═══ CITY HEADER ═══ */
@@ -77,47 +85,71 @@ header{position:relative;height:220px;overflow:hidden;display:flex;border-bottom
 .day-block{margin:0 14px 14px;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
 .day-header{
   display:flex;align-items:center;justify-content:space-between;
-  padding:15px 17px;cursor:pointer;user-select:none;
-  background:var(--surface2);border-bottom:1px solid transparent;transition:border-color .2s;
+  padding:16px 17px;cursor:pointer;user-select:none;
+  background:var(--surface2);border-bottom:1px solid transparent;
+  transition:background .2s,border-color .2s;
+  -webkit-tap-highlight-color:transparent;
 }
+.day-header:hover{background:#252532}
 .day-block.open .day-header{border-bottom-color:var(--border)}
 .day-left{display:flex;align-items:center;gap:13px}
 .day-badge{
   font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
-  padding:4px 10px;border-radius:20px;color:#fff;min-width:70px;text-align:center;flex-shrink:0;
+  padding:5px 11px;border-radius:20px;color:#fff;min-width:72px;text-align:center;flex-shrink:0;
 }
 .day-info .day-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:#fff}
-.day-info .day-weekday{font-size:12px;color:var(--text-muted);margin-top:2px}
+.day-info .day-weekday{font-size:12px;color:#9090b0;margin-top:2px}
 .day-info .day-hl{font-size:11px;color:var(--gold);margin-top:4px;font-style:italic}
-.day-arrow{font-size:12px;color:var(--text-muted);transition:transform .3s;flex-shrink:0;margin-left:6px}
+.day-arrow{font-size:13px;color:#7070a0;transition:transform .3s;flex-shrink:0;margin-left:8px}
 .day-block.open .day-arrow{transform:rotate(180deg)}
 .day-content{max-height:0;overflow:hidden;transition:max-height .45s ease-out}
 .day-block.open .day-content{max-height:5000px;transition:max-height .6s ease-in}
 
-/* ═══ LIEUX BADGES ═══ */
-.lieux{display:flex;flex-wrap:wrap;gap:7px;padding:13px 16px 4px;border-bottom:1px solid var(--border)}
-.lieu-badge{
-  font-size:11.5px;font-weight:500;padding:5px 12px;border-radius:20px;
-  border:1px solid rgba(201,169,110,0.28);color:var(--gold-light);
-  background:rgba(201,169,110,0.07);letter-spacing:.2px;
-  text-decoration:none;display:inline-block;transition:background .2s;
-}
-.lieu-badge:active,.lieu-badge:hover{background:rgba(201,169,110,0.18);color:#fff}
-
 /* ═══ MOMENTS ═══ */
 .moment{padding:15px 17px;border-bottom:1px solid var(--border)} .moment:last-child{border-bottom:none}
 .moment-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.moment-icon{width:31px;height:31px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.moment-icon{width:33px;height:33px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
 .matin-icon{background:rgba(212,168,67,.15);border:1px solid rgba(212,168,67,.3)}
 .apmidi-icon{background:rgba(74,158,218,.15);border:1px solid rgba(74,158,218,.3)}
 .soir-icon{background:rgba(155,107,191,.15);border:1px solid rgba(155,107,191,.3)}
 .extra-icon{background:rgba(110,201,122,.15);border:1px solid rgba(110,201,122,.3)}
 .moment-label{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}
 .matin .moment-label{color:var(--matin)} .apmidi .moment-label{color:var(--apmidi)} .soir .moment-label{color:var(--soir)} .extra .moment-label{color:var(--newyork)}
-.moment-text{font-size:14px;line-height:1.72;color:#c4c4d8;padding-left:41px}
-.moment-text a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,169,110,.3);word-break:break-word}
-.moment-text a:active{opacity:.7}
-.moment-text strong{color:#e8e8f4;font-weight:600}
+.moment-text{font-size:14.5px;line-height:1.75;color:#d0d0e8;padding-left:43px}
+.moment-text strong{color:#f0f0fa;font-weight:600}
+
+/* Liens Maps — or chaud, bien visible */
+.moment-text a{
+  color:#e0b96a;text-decoration:none;
+  border-bottom:1px solid rgba(224,185,106,.35);
+  word-break:break-word;
+  display:inline;
+  padding-bottom:1px;
+  transition:color .15s,border-color .15s;
+}
+.moment-text a:hover{color:#f5d08a;border-bottom-color:rgba(245,208,138,.6)}
+.moment-text a:active{color:#fff;border-bottom-color:transparent}
+
+/* Liens Docs Google — bleu-violet distinct */
+.moment-text a[href*="docs.google.com"]{
+  color:#8ab4f8;
+  border-bottom-color:rgba(138,180,248,.35);
+}
+.moment-text a[href*="docs.google.com"]:hover{color:#aecbff;border-bottom-color:rgba(174,203,255,.6)}
+
+/* Badges lieux — touch target confortable */
+.lieux{display:flex;flex-wrap:wrap;gap:7px;padding:13px 16px 10px;border-bottom:1px solid var(--border)}
+.lieu-badge{
+  font-size:12px;font-weight:500;padding:7px 14px;border-radius:20px;
+  border:1px solid rgba(201,169,110,0.35);color:#e8d5a3;
+  background:rgba(201,169,110,0.09);letter-spacing:.2px;
+  text-decoration:none;display:inline-flex;align-items:center;
+  transition:background .15s,color .15s;
+  min-height:34px;
+  -webkit-tap-highlight-color:transparent;
+}
+.lieu-badge:hover{background:rgba(201,169,110,0.2);color:#fff;border-color:rgba(201,169,110,0.55)}
+.lieu-badge:active{background:rgba(201,169,110,0.3);color:#fff}
 
 /* ═══ DAY COLORS ═══ */
 .c-dim .day-badge{background:linear-gradient(135deg,#c0392b,#8e1c1c)} .c-dim .day-header{border-left:3px solid #c0392b}
@@ -149,12 +181,20 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
 .hdr-countdown{font-size:11px;letter-spacing:2px;color:var(--gold-light);margin-top:8px;opacity:.9;text-align:center;width:100%}
 
 /* ═══ NAV ACTIVE ═══ */
-.nav-btn.active{background:var(--gold);color:#0e0e16;border-color:var(--gold)}
+.nav-btn.active{background:var(--gold);color:#0e0e16;border-color:var(--gold);font-weight:600}
 
 /* ═══ DAY NAV PREV/NEXT ═══ */
-.day-nav{display:flex;justify-content:space-between;align-items:center;padding:11px 15px;border-top:1px solid var(--border)}
-.day-nav-btn{font-size:11px;color:var(--text-muted);background:var(--surface2);border:1px solid var(--border);padding:6px 14px;border-radius:20px;cursor:pointer;transition:background .15s;text-decoration:none;display:inline-block}
-.day-nav-btn:hover,.day-nav-btn:active{background:var(--gold);color:#0e0e16;border-color:var(--gold)}
+.day-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-top:1px solid var(--border)}
+.day-nav-btn{
+  font-size:12px;color:#a0a0c0;background:var(--surface2);
+  border:1px solid var(--border);padding:9px 16px;border-radius:20px;
+  cursor:pointer;transition:background .15s,color .15s;
+  text-decoration:none;display:inline-flex;align-items:center;
+  min-height:38px;
+  -webkit-tap-highlight-color:transparent;
+}
+.day-nav-btn:hover{background:rgba(201,169,110,0.12);color:var(--gold-light);border-color:rgba(201,169,110,0.35)}
+.day-nav-btn:active{background:var(--gold);color:#0e0e16;border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -185,19 +225,22 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
 </div>
 <!-- NAV -->
 <nav class="nav-wrap"><div class="nav-inner">
-  <a class="nav-btn" href="#j1">Dim 19/07</a><a class="nav-btn" href="#j2">Lun 20/07</a>
-  <a class="nav-btn" href="#j3">Mar 21/07</a><a class="nav-btn" href="#j4">Mer 22/07</a>
-  <a class="nav-btn" href="#j5">Jeu 23/07</a><a class="nav-btn" href="#j6">Ven 24/07</a>
-  <a class="nav-btn" href="#j7">Sam 25/07</a><a class="nav-btn" href="#j8">Dim 26/07</a>
-  <a class="nav-btn" href="#j9">Lun 27/07</a><a class="nav-btn" href="#j10">Mar 28/07</a>
-  <a class="nav-btn" href="#j11">Mer 29/07</a><a class="nav-btn" href="#j12">Jeu 30/07</a>
+  <span class="nav-city-label chicago">✈ CHI</span>
+  <a class="nav-btn" onclick="goTo('j1')" href="#j1">19/07</a><a class="nav-btn" onclick="goTo('j2')" href="#j2">20/07</a>
+  <a class="nav-btn" onclick="goTo('j3')" href="#j3">21/07</a><a class="nav-btn" onclick="goTo('j4')" href="#j4">22/07</a>
+  <div class="nav-sep"></div>
+  <span class="nav-city-label newyork">✈ NYC</span>
+  <a class="nav-btn" onclick="goTo('j5')" href="#j5">23/07</a><a class="nav-btn" onclick="goTo('j6')" href="#j6">24/07</a>
+  <a class="nav-btn" onclick="goTo('j7')" href="#j7">25/07</a><a class="nav-btn" onclick="goTo('j8')" href="#j8">26/07</a>
+  <a class="nav-btn" onclick="goTo('j9')" href="#j9">27/07</a><a class="nav-btn" onclick="goTo('j10')" href="#j10">28/07</a>
+  <a class="nav-btn" onclick="goTo('j11')" href="#j11">29/07</a><a class="nav-btn" onclick="goTo('j12')" href="#j12">30/07</a>
 </div></nav>
 <!-- ═══════════ CHICAGO ═══════════ -->
 <section class="city-section city-chicago">
 <div class="city-header"><div class="city-line"></div><div class="city-title">&#127961;&#65039;&nbsp;&nbsp;Chicago</div><div class="city-line"></div></div>
 
 <!-- J1 -->
-<div class="day-block open c-dim" id="j1">
+<div class="day-block c-dim" id="j1">
 <div class="day-header" onclick="tog(this)">
 <div class="day-left"><div class="day-badge">1er jour</div>
 <div class="day-info"><div class="day-name">Dimanche 19 juillet</div><div class="day-weekday">D&eacute;part Bordeaux &rarr; CDG &rarr; Chicago &mdash; Logement&nbsp;: 2915 N Ridgeway Ave</div><div class="day-hl">&#9992; Vol Bordeaux &rarr; CDG &rarr; Chicago &mdash; Premi&egrave;re nuit &agrave; Chicago</div></div>
@@ -213,9 +256,9 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
   <a class="lieu-badge" href="https://maps.google.com/?q=2915%20N%20Ridgeway%20Ave%2C%20Chicago" target="_blank">&#127968; Notre logement</a>
 </div>
 <div class="moment matin"><div class="moment-header"><div class="moment-icon matin-icon">&#9728;</div><span class="moment-label">D&eacute;part</span></div>
-<div class="moment-text">D&eacute;part du <strong><a href="https://maps.google.com/?q=Greet+Hotel+Bordeaux+M%C3%A9rignac" target="_blank">Greet Hotel Bordeaux M&eacute;rignac</a></strong>. Poser la voiture &agrave; <strong>6h00</strong> au P4 de l&apos;a&eacute;roport de M&eacute;rignac, puis prendre une navette ou marcher jusqu&apos;&agrave; l&apos;a&eacute;roport. D&eacute;part du vol pour CDG &agrave; <strong>9h50</strong>, arriv&eacute;e <strong>11h15</strong>, d&eacute;part pour Chicago &agrave; <strong>13h10</strong>.</div></div>
+<div class="moment-text">D&eacute;part du <strong><a href="https://maps.google.com/?q=Greet+Hotel+Bordeaux+M%C3%A9rignac" target="_blank">Greet Hotel Bordeaux M&eacute;rignac</a></strong>. Poser la voiture &agrave; <strong>6h00</strong> au P4 de l&apos;a&eacute;roport de M&eacute;rignac <a href="https://www.google.com/maps/dir/greet+Hotel+Bordeaux+A%C3%A9roport,+99+Av.+John+Fitzgerald+Kennedy,+33700+M%C3%A9rignac/Parkings+Bordeaux+A%C3%A9roport,+A%C3%A9roport+de+Bordeaux,+33700+M%C3%A9rignac/@44.8306103,-0.6935263,16.75z/data=!4m14!4m13!1m5!1m1!1s0xd54dbe710c1a5f3:0x50b33ee8866ca9fc!2m2!1d-0.690223!2d44.8354444!1m5!1m1!1s0xd54da3e614cbb11:0x8648f048b6d4e077!2m2!1d-0.6917343!2d44.8283422!3e0?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank">&#128506; Trajet H&ocirc;tel vers le parking P4</a>, puis prendre une navette ou marcher jusqu&apos;&agrave; l&apos;a&eacute;roport. D&eacute;part du vol pour CDG &agrave; <strong>9h50</strong>, arriv&eacute;e <strong>11h15</strong>, d&eacute;part pour Chicago &agrave; <strong>13h10</strong>.</div></div>
 <div class="moment apmidi"><div class="moment-header"><div class="moment-icon apmidi-icon">&#127968;</div><span class="moment-label">Arriv&eacute;e</span></div>
-<div class="moment-text">Arriv&eacute;e &agrave; Chicago <strong>15h10</strong>. Prendre la Blue Line, arriv&eacute;e pr&eacute;vue vers <strong>17h00</strong> au logement (<a href="https://maps.google.com/?q=2915%20N%20Ridgeway%20Ave%2C%20Chicago" target="_blank">2915 N Ridgeway Ave</a>) depuis la station <strong><a href="https://maps.google.com/?q=Logan+Square+Station%2C+Chicago" target="_blank">M&eacute;tro Logan Square</a></strong>. Faire les courses &agrave; c&ocirc;t&eacute; chez <strong><a href="https://maps.google.com/?q=Foodsmart+Avondale%2C+Chicago" target="_blank">Foodsmart Avondale</a></strong>. D&eacute;part pour la ville &agrave; <strong>18h00</strong> &mdash; prendre le m&eacute;tro pour Union Station.</div></div>
+<div class="moment-text">Arriv&eacute;e &agrave; Chicago <strong>15h10</strong>. Prendre la Blue Line, arriv&eacute;e pr&eacute;vue vers <strong>17h00</strong> au logement (<a href="https://maps.google.com/?q=2915%20N%20Ridgeway%20Ave%2C%20Chicago" target="_blank">2915 N Ridgeway Ave</a>) depuis la station <strong><a href="https://maps.google.com/?q=Logan+Square+Station%2C+Chicago" target="_blank">M&eacute;tro Logan Square</a></strong>. Faire les courses &agrave; c&ocirc;t&eacute; chez <strong><a href="https://maps.google.com/?q=Foodsmart+Avondale%2C+Chicago" target="_blank">Foodsmart Avondale</a></strong>. <a href="https://antoniocarella.com/guide/#rooms" target="_blank">&#127968; Guide logement Chicago</a> D&eacute;part pour la ville &agrave; <strong>18h00</strong> &mdash; prendre le m&eacute;tro pour Union Station.</div></div>
 <div class="moment soir"><div class="moment-header"><div class="moment-icon soir-icon">&#127749;</div><span class="moment-label">Soir</span></div>
 <div class="moment-text">D&icirc;ner &agrave; <strong><a href="https://maps.google.com/?q=Devil%20Dawgs%20on%20State%2C%20767%20S%20State%20St%2C%20Chicago" target="_blank">Devil Dawgs on State</a></strong> &ndash; 767 S State St. Se diriger ensuite vers <strong><a href="https://maps.google.com/?q=Willis%20Tower%20Skydeck%2C%20233%20S%20Wacker%20Dr%2C%20Chicago" target="_blank">Willis Tower &mdash; Skydeck</a></strong> : mont&eacute;e dernier carat <strong>21h00</strong>. Vue &agrave; 412m sur tout Chicago.</div></div>
 </div></div>
@@ -238,7 +281,7 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
 <div class="moment apmidi"><div class="moment-header"><div class="moment-icon apmidi-icon">&#127774;</div><span class="moment-label">Apr&egrave;s-Midi</span></div>
 <div class="moment-text">Pique-nique vers <strong>13h/14h00</strong> au <strong><a href="https://maps.google.com/?q=Millennium%20Park%2C%20Chicago" target="_blank">Millenium Park</a></strong> avec vue sur The Bean. Visite de l&apos;<strong><a href="https://maps.google.com/?q=Art%20Institute%20of%20Chicago%2C%20111%20S%20Michigan%20Ave" target="_blank">Art Institute of Chicago</a></strong> : Section 1 &mdash; Architecture de Sullivan / Section 2 &mdash; Impressionisme et post-impressionisme. <a href="https://docs.google.com/document/d/1jw1NEJxK8TU3x09RecBzM78hPbKk7Lbf/edit">&#128196; Guide Art Institute</a></div></div>
 <div class="moment soir"><div class="moment-header"><div class="moment-icon soir-icon">&#9918;</div><span class="moment-label">Soir</span></div>
-<div class="moment-text">D&eacute;part de l&apos;Art Institute &agrave; <strong>18h</strong> dernier carat &mdash; <a href="https://maps.google.com/dir/Art+Institute+of+Chicago,+111+S+Michigan+Ave,+Chicago/Wrigley+Field,+1060+W+Addison+St,+Chicago" target="_blank">&#128506; Trajet Art Institute &rarr; stade</a>. Match &agrave; <strong>19h05</strong> : <strong>CUBS VS Detroit Tigers</strong> (Baseball) &agrave; <strong><a href="https://maps.google.com/?q=Wrigley%20Field%2C%201060%20W%20Addison%20St%2C%20Chicago" target="_blank">Wrigley Field</a></strong> &mdash; Section 408L, Row 3, Seats 14 &amp; 15 &mdash; stade mythique, exp&eacute;rience sports US absolue.</div></div>
+<div class="moment-text">D&eacute;part de l&apos;Art Institute &agrave; <strong>18h</strong> dernier carat &mdash; <a href="https://www.google.com/maps/dir/Art+Institute+of+Chicago,+111+S+Michigan+Ave,+Chicago,+IL+60603,+%C3%89tats-Unis/Wrigley+Field,+1060+W+Addison+St,+Chicago,+IL+60613,+%C3%89tats-Unis/@41.913127,-87.6806018,13z/data=!4m14!4m13!1m5!1m1!1s0x880e2ca3e2d94695:0x4829f3cc9ca2d0de!2m2!1d-87.6223504!2d41.8796031!1m5!1m1!1s0x880fd3b2e59adf21:0x1cea3ee176ddd646!2m2!1d-87.6553327!2d41.9484384!3e3?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank">&#128506; Trajet Art Institute &rarr; stade</a>. Match &agrave; <strong>19h05</strong> : <strong>CUBS VS Detroit Tigers</strong> (Baseball) &agrave; <strong><a href="https://maps.google.com/?q=Wrigley%20Field%2C%201060%20W%20Addison%20St%2C%20Chicago" target="_blank">Wrigley Field</a></strong> &mdash; Section 408L, Row 3, Seats 14 &amp; 15 &mdash; stade mythique, exp&eacute;rience sports US absolue.</div></div>
 </div></div>
 
 <!-- J3 -->
@@ -258,7 +301,7 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
 <div class="moment matin"><div class="moment-header"><div class="moment-icon matin-icon">&#128676;</div><span class="moment-label">Matin</span></div>
 <div class="moment-text">Pr&eacute;parer le pique-nique. D&eacute;part <strong>9h00</strong> pour RDV <strong>10h00</strong> pour la sortie can&ouml;e avec <strong>Kayac Chicago</strong> sur la Chicago River. <a href="https://docs.google.com/document/d/1XBZlL3jadYzILocnqdKQrO79zv5ydeRu/edit#bookmark=id.6kzr5xob2dp8">&#128196; Document de r&eacute;servation Kayac</a></div></div>
 <div class="moment apmidi"><div class="moment-header"><div class="moment-icon apmidi-icon">&#127774;</div><span class="moment-label">Apr&egrave;s-Midi</span></div>
-<div class="moment-text">Pique-nique vers <strong>13h/14h00</strong>. &Agrave; la sortie, promenade sur le <strong>Magnificent Mile</strong> : <a href="https://maps.google.com/?q=Tribune%20Tower%2C%20435%20N%20Michigan%20Ave%2C%20Chicago" target="_blank">Tribune Tower</a> &middot; <a href="https://maps.google.com/?q=Chicago%20Water%20Tower%2C%20806%20N%20Michigan%20Ave%2C%20Chicago" target="_blank">Water Tower</a> &middot; Chicago Avenue Pumping Station. <a href="https://docs.google.com/document/d/1GF16fIn3XHbNQYPh7Yiaw1GZdnyXv753envUsVqcw5k/edit?tab=t.0">&#128196; Guide Magnificent Mile</a></div></div>
+<div class="moment-text">Pique-nique vers <strong>13h/14h00</strong>. &Agrave; la sortie, promenade sur le <strong>Magnificent Mile</strong> : <a href="https://maps.google.com/?q=Tribune%20Tower%2C%20435%20N%20Michigan%20Ave%2C%20Chicago" target="_blank">Tribune Tower</a> &middot; <a href="https://maps.google.com/?q=Chicago%20Water%20Tower%2C%20806%20N%20Michigan%20Ave%2C%20Chicago" target="_blank">Water Tower</a> &middot; <a href="https://www.google.com/maps/place/Pumping+Station/@41.8974113,-87.6261206,17z/data=!3m1!5s0x880fd35483aad14d:0x60ba6e1415698156!4m14!1m7!3m6!1s0x880fd3537ba186cf:0x8fe64b9c88200bd5!2sPumping+Station!8m2!3d41.8974073!4d-87.6235403!16s%2Fm%2F02r673t!3m5!1s0x880fd3537ba186cf:0x8fe64b9c88200bd5!8m2!3d41.8974073!4d-87.6235403!16s%2Fm%2F02r673t?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank">Chicago Avenue Pumping Station</a>. <a href="https://docs.google.com/document/d/1GF16fIn3XHbNQYPh7Yiaw1GZdnyXv753envUsVqcw5k/edit?tab=t.0">&#128196; Guide Magnificent Mile</a></div></div>
 <div class="moment soir"><div class="moment-header"><div class="moment-icon soir-icon">&#9875;</div><span class="moment-label">Soir</span></div>
 <div class="moment-text">D&icirc;ner &agrave; <strong><a href="https://maps.google.com/?q=Potbelly%20Sandwich%20Shop%2C%2057%20E%20Chicago%20Ave%2C%20Chicago" target="_blank">Potbelly Sandwich Shop &mdash; 57 E Chicago Ave</a></strong> puis ballade et repos &agrave; <strong><a href="https://maps.google.com/?q=Navy%20Pier%2C%20600%20E%20Grand%20Ave%2C%20Chicago" target="_blank">Navy Pier</a></strong> au bord du lac Michigan.</div></div>
 </div></div>
@@ -353,11 +396,11 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
   <a class="lieu-badge" href="https://maps.google.com/?q=230%20Fifth%20Rooftop%20Bar%2C%20230%205th%20Ave%2C%20New%20York" target="_blank">&#127948; 230 Fifth Rooftop Bar</a>
 </div>
 <div class="moment matin"><div class="moment-header"><div class="moment-icon matin-icon">&#128690;</div><span class="moment-label">Matin</span></div>
-<div class="moment-text">V&eacute;lo &agrave; <strong><a href="https://maps.google.com/?q=Central%20Park%2C%20New%20York" target="_blank">Central Park</a></strong> : location chez <strong><a href="https://www.unlimitedbiking.com/" target="_blank">Unlimited Biking</a></strong>. Boucle compl&egrave;te de <strong>10 km</strong> par East Drive et West Drive &mdash; panoramas sur le Reservoir, <a href="https://maps.google.com/?q=Belvedere%20Castle%2C%20Central%20Park%2C%20New%20York" target="_blank">Belvedere Castle</a> et la Great Lawn. Pr&eacute;voir 1h30 &agrave; 2h. <a href="https://account.unlimitedbiking.com/reservation/d743cd99-53ff-48c4-8d98-e7d53ee91d8e&5b988942-70e7-4b68-b3b1-6e996aec692b">&#128196; R&eacute;servation v&eacute;los</a></div></div>
+<div class="moment-text">V&eacute;lo &agrave; <strong>Central Park</strong> : location chez <strong><a href="https://www.google.com/maps/place/Unlimited+Biking/@40.7632077,-73.9796946,17z/data=!3m1!4b1!4m6!3m5!1s0x89c258fa1e19d3a5:0x867cc49fa2876cef!8m2!3d40.7632037!4d-73.9771197!16s%2Fg%2F11bbs2_gjc?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank">Unlimited Biking</a></strong>. Boucle compl&egrave;te de <strong>10 km</strong> par East Drive et West Drive &mdash; panoramas sur le Reservoir, <a href="https://maps.google.com/?q=Belvedere%20Castle%2C%20Central%20Park%2C%20New%20York" target="_blank">Belvedere Castle</a> et la Great Lawn. Pr&eacute;voir 1h30 &agrave; 2h. <a href="https://account.unlimitedbiking.com/reservation/d743cd99-53ff-48c4-8d98-e7d53ee91d8e&5b988942-70e7-4b68-b3b1-6e996aec692b">&#128196; R&eacute;servation v&eacute;los</a></div></div>
 <div class="moment apmidi"><div class="moment-header"><div class="moment-icon apmidi-icon">&#127912;</div><span class="moment-label">Apr&egrave;s-Midi</span></div>
-<div class="moment-text">D&eacute;jeuner au <strong><a href="https://maps.google.com/?q=Carnegie%20Diner%2C%20854%207th%20Ave%2C%20New%20York" target="_blank">Carnegie Diner &amp; Caf&eacute;</a></strong> puis visite du <strong><a href="https://maps.google.com/?q=MAD%20Museum%20of%20Arts%20and%20Design%2C%202%20Columbus%20Circle%2C%20New%20York" target="_blank">MAD Museum</a></strong> &agrave; <strong>14h</strong> (Museum of Arts and Design, 2 Columbus Circle). Possibilit&eacute; de piscine &agrave; Central Park apr&egrave;s.</div></div>
+<div class="moment-text">D&eacute;jeuner au <strong><a href="https://maps.app.goo.gl/BVt6cqY9bK8cMeNm6" target="_blank">Carnegie Diner &amp; Caf&eacute;</a></strong> puis visite du <strong><a href="https://maps.google.com/?q=MAD%20Museum%20of%20Arts%20and%20Design%2C%202%20Columbus%20Circle%2C%20New%20York" target="_blank">MAD Museum</a></strong> &agrave; <strong>14h</strong> (Museum of Arts and Design, 2 Columbus Circle). Possibilit&eacute; de piscine &agrave; Central Park apr&egrave;s.</div></div>
 <div class="moment soir"><div class="moment-header"><div class="moment-icon soir-icon">&#127948;</div><span class="moment-label">Soir</span></div>
-<div class="moment-text">Rooftop bar : <strong><a href="https://maps.google.com/?q=230%20Fifth%20Rooftop%20Bar%2C%20230%205th%20Ave%2C%20New%20York" target="_blank">230 Fifth Rooftop Bar</a></strong> (27 W 27th St, Flatiron District) &mdash; vue panoramique directe sur l&apos;Empire State Building illumin&eacute;, ambiance d&eacute;contract&eacute;e, pas de r&eacute;servation n&eacute;cessaire. Alternativement : <a href="https://maps.google.com/?q=The%20Press%20Lounge%2C%20653%2011th%20Ave%2C%20New%20York" target="_blank">The Press Lounge</a> (Hell&apos;s Kitchen, vue Hudson).</div></div>
+<div class="moment-text">Rooftop bar : <strong><a href="https://maps.google.com/?q=230%20Fifth%20Rooftop%20Bar%2C%20230%205th%20Ave%2C%20New%20York" target="_blank">230 Fifth Rooftop Bar</a></strong> (27 W 27th St, Flatiron District) &mdash; vue panoramique directe sur l&apos;Empire State Building illumin&eacute;, ambiance d&eacute;contract&eacute;e, pas de r&eacute;servation n&eacute;cessaire.</div></div>
 </div></div>
 
 <!-- J8 -->
@@ -374,11 +417,11 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
   <a class="lieu-badge" href="https://maps.google.com/?q=Smalls%20Jazz%20Club%2C%20183%20W%2010th%20St%2C%20New%20York" target="_blank">&#127927; Smalls Jazz Club</a>
 </div>
 <div class="moment matin"><div class="moment-header"><div class="moment-icon matin-icon">&#127774;</div><span class="moment-label">Lever du soleil</span></div>
-<div class="moment-text"><strong><a href="https://maps.google.com/?q=Brooklyn%20Bridge%2C%20New%20York" target="_blank">Brooklyn Bridge au lever du soleil</a></strong> : d&eacute;part DUMBO vers <strong>5h30</strong> (Metro F/A jusqu&apos;&agrave; High St). Traverser depuis l&apos;entr&eacute;e c&ocirc;t&eacute; Brooklyn en direction Manhattan &mdash; lumi&egrave;re dor&eacute;e, quasi vide de touristes. Petit d&eacute;jeuner au retour &agrave; <strong><a href="https://maps.google.com/?q=Almondine%20Bakery%2C%2085%20Water%20St%2C%20Brooklyn%2C%20New%20York" target="_blank">DUMBO &mdash; Almondine Bakery</a></strong>.</div></div>
+<div class="moment-text"><strong><a href="https://maps.google.com/?q=Brooklyn%20Bridge%2C%20New%20York" target="_blank">Brooklyn Bridge au lever du soleil</a></strong> : d&eacute;part DUMBO vers <strong>5h30</strong> (Metro F/A jusqu&apos;&agrave; High St). Traverser depuis l&apos;entr&eacute;e c&ocirc;t&eacute; Brooklyn en direction Manhattan &mdash; lumi&egrave;re dor&eacute;e, quasi vide de touristes. Petit d&eacute;jeuner au retour &agrave; <strong><a href="https://www.google.com/maps/place/Squire%27s+Diner/@40.7102211,-74.0079889,16.75z/data=!4m14!1m7!3m6!1s0x89c259fded265645:0x575087e4182637d8!2sZAZA!8m2!3d40.7084781!4d-74.013525!16s%2Fg%2F11pf8gn3v5!3m5!1s0x89c25a3cd773e9d1:0x621d70027420ee41!8m2!3d40.7088676!4d-74.0039463!16s%2Fg%2F1td48x4m?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank">Squire&apos;s Diner</a></strong>.</div></div>
 <div class="moment apmidi"><div class="moment-header"><div class="moment-icon apmidi-icon">&#127912;</div><span class="moment-label">Apr&egrave;s-Midi</span></div>
-<div class="moment-text"><strong><a href="https://maps.google.com/?q=Metropolitan%20Museum%20of%20Art%2C%201000%205th%20Ave%2C%20New%20York" target="_blank">Metropolitan Museum of Art (The MET)</a></strong> &mdash; 1000 5th Ave, Upper East Side. Remonter en m&eacute;tro apr&egrave;s le pont (4/5/6, station 86th St). Pr&eacute;voir <strong>3 &agrave; 4h minimum</strong> : aile &eacute;gyptienne avec le temple de Dendur, impressionisme europ&eacute;en, art am&eacute;ricain.</div></div>
+<div class="moment-text"><strong><a href="https://maps.google.com/?q=Metropolitan%20Museum%20of%20Art%2C%201000%205th%20Ave%2C%20New%20York" target="_blank">Metropolitan Museum of Art (The MET)</a></strong> &mdash; 1000 5th Ave, Upper East Side. Remonter en m&eacute;tro apr&egrave;s le pont (4/5/6, station 86th St). Pr&eacute;voir <strong>3 &agrave; 4h minimum</strong> : aile &eacute;gyptienne avec le temple de Dendur, impressionisme europ&eacute;en, art am&eacute;ricain. <a href="https://docs.google.com/document/d/1nTHjwrmlKsMxg5dxLMckAeqzB6OWUnVUJpPtzccGH2I/edit?usp=sharing" target="_blank">&#128196; Guide visite du MET</a></div></div>
 <div class="moment soir"><div class="moment-header"><div class="moment-icon soir-icon">&#127927;</div><span class="moment-label">Soir</span></div>
-<div class="moment-text">RDV <strong>17h30</strong> / Soir&eacute;e jazz en <strong>Greenwich Village</strong> : <strong><a href="https://maps.google.com/?q=Smalls%20Jazz%20Club%2C%20183%20W%2010th%20St%2C%20New%20York" target="_blank">Smalls Jazz Club &mdash; 183 W 10th St</a></strong> &mdash; ambiance intimiste, pas de minimum de consommation. <a href="https://www.smallslive.com/subscriptions/tickets/?flow_type=ticket_support">&#127926; Tickets Smalls Jazz</a></div></div>
+<div class="moment-text">RDV <strong>17h30</strong> / Soir&eacute;e jazz en <strong>Greenwich Village</strong> : <strong><a href="https://maps.google.com/?q=Smalls%20Jazz%20Club%2C%20183%20W%2010th%20St%2C%20New%20York" target="_blank">Smalls Jazz Club &mdash; 183 W 10th St</a></strong> &mdash; ambiance intimiste, pas de minimum de consommation.</div></div>
 </div></div>
 <!-- J9 -->
 <div class="day-block c-lun" id="j9">
@@ -413,14 +456,14 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
   <a class="lieu-badge" href="https://maps.google.com/?q=Gantry%20Plaza%20State%20Park%2C%20Long%20Island%20City%2C%20New%20York" target="_blank">&#127966; Gantry Plaza State Park</a>
   <a class="lieu-badge" href="https://maps.google.com/?q=Flushing%20Meadows%20Corona%20Park%2C%20Queens%2C%20New%20York" target="_blank">&#127748; Flushing Meadows &mdash; Unisphere</a>
   <a class="lieu-badge" href="https://maps.google.com/?q=Rockaway%20Beach%2C%20Queens%2C%20New%20York" target="_blank">&#127958; Rockaway Beach</a>
-  <a class="lieu-badge" href="https://maps.google.com/?q=Battery%20Maritime%20Building%2C%2010%20South%20St%2C%20New%20York" target="_blank">&#9973; Ferry &mdash; Battery Maritime</a>
+  <a class="lieu-badge" href="https://maps.app.goo.gl/JbpDT7tAU9uTjaBz6" target="_blank">&#9973; Ferry &mdash; Battery Maritime Building Slip 5</a>
 </div>
 <div class="moment matin"><div class="moment-header"><div class="moment-icon matin-icon">&#127849;</div><span class="moment-label">Matin</span></div>
 <div class="moment-text">Crochet par <strong><a href="https://maps.google.com/?q=Peter%20Pan%20Donut%2C%20727%20Manhattan%20Ave%2C%20Brooklyn%2C%20New%20York" target="_blank">Peter Pan Donut &amp; Pastry Shop</a></strong> &mdash; 727 Manhattan Ave, Greenpoint, Brooklyn (ouvert d&egrave;s <strong>4h30</strong>, ~1-2$ le donut). Cadre r&eacute;tro ann&eacute;es 50, comptoir et tabourets d&apos;origine. Puis <strong><a href="https://maps.google.com/?q=Gantry%20Plaza%20State%20Park%2C%20Long%20Island%20City%2C%20New%20York" target="_blank">Gantry Plaza State Park</a></strong> : promenade au bord de l&apos;East River, vues exceptionnelles sur Manhattan + zone de l&apos;ex-5Pointz : fa&ccedil;ades couvertes de fresques.</div></div>
 <div class="moment apmidi"><div class="moment-header"><div class="moment-icon apmidi-icon">&#127748;</div><span class="moment-label">Apr&egrave;s-Midi</span></div>
 <div class="moment-text">Reprendre le m&eacute;tro pour <strong><a href="https://maps.google.com/?q=Flushing%20Meadows%20Corona%20Park%2C%20Queens%2C%20New%20York" target="_blank">Flushing Meadows&ndash;Corona Park</a></strong> : &eacute;norme parc avec l&apos;<strong>Unisphere</strong> (globe g&eacute;ant de l&apos;Exposition Universelle 1964), stades, ambiance tr&egrave;s &laquo; New York r&eacute;el &raquo;. D&eacute;part direction <strong><a href="https://maps.google.com/?q=Rockaway%20Beach%2C%20Queens%2C%20New%20York" target="_blank">Rockaway Beach</a></strong> vers 15h/15h30.</div></div>
 <div class="moment soir"><div class="moment-header"><div class="moment-icon soir-icon">&#9973;</div><span class="moment-label">Soir</span></div>
-<div class="moment-text">Retour de <strong>Rockaway Beach par Ferry</strong> &mdash; trajet scenic longeant le littoral. Ballade dans le sud de Manhattan &agrave; l&apos;arriv&eacute;e.</div></div>
+<div class="moment-text">Retour de <strong>Rockaway Beach par Ferry</strong> &mdash; trajet scenic longeant le littoral. Ballade dans le sud de Manhattan &agrave; l&apos;arriv&eacute;e. <a href="https://docs.google.com/document/d/1_QKexoodRF2MHtrFyN9wHt0xQQDEJpO9D1BgHJhlbN0/edit?usp=sharing" target="_blank">&#128196; Horaires et conseils pour le Ferry vers Manhattan</a></div></div>
 </div></div>
 
 <!-- J11 -->
@@ -440,11 +483,11 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
   <a class="lieu-badge" href="https://maps.google.com/?q=Times%20Square%2C%20New%20York" target="_blank">&#127949; Times Square</a>
 </div>
 <div class="moment matin"><div class="moment-header"><div class="moment-icon matin-icon">&#127912;</div><span class="moment-label">Matin</span></div>
-<div class="moment-text"><strong>10h30 : <a href="https://maps.google.com/?q=Guggenheim%20Museum%2C%201071%205th%20Ave%2C%20New%20York" target="_blank">Guggenheim Museum</a></strong> &mdash; 1071 Fifth Avenue, Upper East Side. Pr&eacute;voir 1h30 &agrave; 2h de visite. Architecture Frank Lloyd Wright en spirale, collections modernes et contemporaines (Kandinsky, Picasso, Calder...). Prendre le m&eacute;tro 4/5/6 direction Downtown. <strong>12h00 : <a href="https://maps.google.com/?q=Katz's%20Delicatessen%2C%20205%20E%20Houston%20St%2C%20New%20York" target="_blank">Katz&apos;s Delicatessen</a></strong> &mdash; 205 E Houston St, Lower East Side &mdash; deli l&eacute;gendaire depuis 1888, sc&egrave;ne culte de &laquo; When Harry Met Sally &raquo;. Balade rapide sur Orchard Street. <a href="https://www.guggenheim.org/plan-your-visit">&#127912; guggenheim.org &mdash; infos visite</a></div></div>
+<div class="moment-text"><strong>10h30 : <a href="https://maps.google.com/?q=Guggenheim%20Museum%2C%201071%205th%20Ave%2C%20New%20York" target="_blank">Guggenheim Museum</a></strong> &mdash; 1071 Fifth Avenue, Upper East Side. Pr&eacute;voir 1h30 &agrave; 2h de visite. Architecture Frank Lloyd Wright en spirale, collections modernes et contemporaines (Kandinsky, Picasso, Calder...). Prendre le m&eacute;tro pour le Whitney Museum. <a href="https://www.google.com/maps/dir/Whitney+Museum+of+American+Art,+99+Gansevoort+St,+New+York,+NY+10014,+%C3%89tats-Unis/Vessel,+20+Hudson+Yards,+New+York,+NY+10001,+%C3%89tats-Unis/Grand+Central+Terminal,+89+E+42nd+St,+New+York,+NY+10017,+%C3%89tats-Unis/Moulin+Rouge!+The+Musical,+302+W+45th+St,+New+York,+NY+10036,+%C3%89tats-Unis/Hard+Rock+Cafe,+1501+Broadway,+New+York,+NY+10036,+%C3%89tats-Unis/@40.7501352,-74.001079,14.5z/data=!3m1!5s0x89c2590220b4c1bf:0x7edf0a3a9c152ffc!4m32!4m31!1m5!1m1!1s0x89c25894ea097337:0xc63f52f9d53d7889!2m2!1d-74.0088629!2d40.7395877!1m5!1m1!1s0x89c259b4160028ab:0x414b171aac155dc0!2m2!1d-74.0021537!2d40.7538073!1m5!1m1!1s0x89c259599991bdf9:0xcdb22344c069bda5!2m2!1d-73.9772269!2d40.752714!1m5!1m1!1s0x89c259654054aa85:0x25b80a29042efe3d!2m2!1d-73.9891435!2d40.759358!1m5!1m1!1s0x89c25854e6657b87:0xed0e40a6b9508db5!2m2!1d-73.9866112!2d40.7570352!3e2?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank">&#128506; Itin&eacute;raire Whitney &rarr; Vessel &rarr; Grand Central &rarr; Moulin Rouge &rarr; Hard Rock</a> <a href="https://www.guggenheim.org/plan-your-visit" target="_blank">&#127912; guggenheim.org &mdash; infos visite</a></div></div>
 <div class="moment apmidi"><div class="moment-header"><div class="moment-icon apmidi-icon">&#128699;</div><span class="moment-label">Apr&egrave;s-Midi</span></div>
-<div class="moment-text"><strong>15h00 : <a href="https://maps.google.com/?q=High%20Line%2C%20Gansevoort%20St%2C%20New%20York" target="_blank">High Line</a></strong> &mdash; prendre l&apos;entr&eacute;e Gansevoort St et remonter jusqu&apos;&agrave; W 34th St (2,4 km, 1h&ndash;1h30). Ancien viaduc ferroviaire transform&eacute; en jardin suspendu avec vues sur Hudson. Puis m&eacute;tro direction <strong><a href="https://maps.google.com/?q=Grand%20Central%20Terminal%2C%2089%20E%2042nd%20St%2C%20New%20York" target="_blank">Grand Central Terminal</a></strong>. D&eacute;jeuner &agrave; <a href="https://maps.google.com/?q=Tartinery%20Grand%20Central%2C%2089%20E%2042nd%20St%2C%20New%20York" target="_blank">Tartinery Grand Central</a> &mdash; 89 E 42nd St. Visite du hall monumental : vo&ucirc;tes turquoise, lumi&egrave;re z&eacute;nithale, architecture Beaux-Arts. Puis m&eacute;tro W 45th St pour le Moulin Rouge.</div></div>
+<div class="moment-text"><strong>15h00 : <a href="https://maps.google.com/?q=High%20Line%2C%20Gansevoort%20St%2C%20New%20York" target="_blank">High Line</a></strong> &mdash; prendre l&apos;entr&eacute;e Gansevoort St et remonter jusqu&apos;&agrave; W 34th St (2,4 km, 1h&ndash;1h30). Ancien viaduc ferroviaire transform&eacute; en jardin suspendu avec vues sur Hudson. Puis m&eacute;tro direction <strong><a href="https://maps.google.com/?q=Grand%20Central%20Terminal%2C%2089%20E%2042nd%20St%2C%20New%20York" target="_blank">Grand Central Terminal</a></strong>. D&eacute;jeuner &agrave; <a href="https://maps.google.com/?q=Tartinery%20Grand%20Central%2C%2089%20E%2042nd%20St%2C%20New%20York" target="_blank">Tartinery Grand Central</a> &mdash; 89 E 42nd St. Visite du hall monumental : vo&ucirc;tes turquoise, lumi&egrave;re z&eacute;nithale, architecture Beaux-Arts. Puis m&eacute;tro W 45th St pour le Moulin Rouge. <a href="https://www.google.com/maps/dir/Whitney+Museum+of+American+Art,+99+Gansevoort+St,+New+York,+NY+10014,+%C3%89tats-Unis/Vessel,+20+Hudson+Yards,+New+York,+NY+10001,+%C3%89tats-Unis/Grand+Central+Terminal,+89+E+42nd+St,+New+York,+NY+10017,+%C3%89tats-Unis/Moulin+Rouge!+The+Musical,+302+W+45th+St,+New+York,+NY+10036,+%C3%89tats-Unis/Hard+Rock+Cafe,+1501+Broadway,+New+York,+NY+10036,+%C3%89tats-Unis/@40.7541397,-73.997774,14.75z/data=!3m1!5s0x89c2590220b4c1bf:0x7edf0a3a9c152ffc!4m32!4m31!1m5!1m1!1s0x89c25894ea097337:0xc63f52f9d53d7889!2m2!1d-74.0088629!2d40.7395877!1m5!1m1!1s0x89c259b4160028ab:0x414b171aac155dc0!2m2!1d-74.0021537!2d40.7538073!1m5!1m1!1s0x89c259599991bdf9:0xcdb22344c069bda5!2m2!1d-73.9772269!2d40.752714!1m5!1m1!1s0x89c259654054aa85:0x25b80a29042efe3d!2m2!1d-73.9891435!2d40.759358!1m5!1m1!1s0x89c25854e6657b87:0xed0e40a6b9508db5!2m2!1d-73.9866112!2d40.7570352!3e2?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank">&#128506; Itin&eacute;raire de la journ&eacute;e</a></div></div>
 <div class="moment soir"><div class="moment-header"><div class="moment-icon soir-icon">&#127917;</div><span class="moment-label">Soir</span></div>
-<div class="moment-text">Arriv&eacute;e <strong>19h15</strong> : <strong><a href="https://maps.google.com/?q=Al%20Hirschfeld%20Theatre%2C%20302%20W%2045th%20St%2C%20New%20York" target="_blank">Moulin Rouge ! The Musical</a></strong> &mdash; <strong>20h00</strong> &mdash; Al Hirschfeld Theatre, 302 W 45th St &mdash; Mezzanine <strong>H107&ndash;H108</strong>. &Agrave; la sortie (~22h30) : <strong><a href="https://maps.google.com/?q=Times%20Square%2C%20New%20York" target="_blank">Times Square</a></strong> &agrave; 2 minutes &agrave; pied &mdash; lumi&egrave;res, animations nocturnes, effervescence de fin de soir&eacute;e.</div></div>
+<div class="moment-text">Arriv&eacute;e <strong>19h15</strong> : <strong><a href="https://maps.google.com/?q=Al%20Hirschfeld%20Theatre%2C%20302%20W%2045th%20St%2C%20New%20York" target="_blank">Moulin Rouge ! The Musical</a></strong> &mdash; <strong>20h00</strong> &mdash; Al Hirschfeld Theatre, 302 W 45th St &mdash; Mezzanine <strong>H107&ndash;H108</strong>. &Agrave; la sortie (~22h30) : <strong><a href="https://maps.google.com/?q=Times%20Square%2C%20New%20York" target="_blank">Times Square</a></strong> &agrave; 2 minutes &agrave; pied &mdash; lumi&egrave;res, animations nocturnes, effervescence de fin de soir&eacute;e. D&icirc;ner au <strong>Hard Rock Caf&eacute;</strong>.</div></div>
 </div></div>
 
 <!-- J12 -->
@@ -455,13 +498,13 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
 </div><span class="day-arrow">&#9660;</span></div>
 <div class="day-content">
 <div class="lieux">
-  <a class="lieu-badge" href="https://maps.google.com/?q=Battery%20Maritime%20Building%2C%2010%20South%20St%2C%20New%20York" target="_blank">&#9973; Ferry &mdash; Battery Maritime Building</a>
+  <a class="lieu-badge" href="https://maps.app.goo.gl/JbpDT7tAU9uTjaBz6" target="_blank">&#9973; Ferry &mdash; Battery Maritime Building Slip 5</a>
   <a class="lieu-badge" href="https://maps.google.com/?q=Governors%20Island%2C%20New%20York" target="_blank">&#127962; Governors Island</a>
   <a class="lieu-badge" href="https://maps.google.com/?q=Statue%20of%20Liberty%2C%20New%20York" target="_blank">&#127969; Vue Statue de la Libert&eacute;</a>
   <a class="lieu-badge" href="https://maps.google.com/?q=JFK%20Airport%2C%20New%20York" target="_blank">&#9992; JFK &mdash; Vol 21h10</a>
 </div>
 <div class="moment matin"><div class="moment-header"><div class="moment-icon matin-icon">&#9973;</div><span class="moment-label">Matin</span></div>
-<div class="moment-text">D&eacute;part <strong>10h00 ou 10h30</strong> vers <strong><a href="https://maps.google.com/?q=Governors%20Island%2C%20New%20York" target="_blank">Governors Island</a></strong> : m&eacute;tro depuis Gramercy Park direction Battery Park (ligne 4/5/6, 20 min). Ferry depuis <strong><a href="https://maps.google.com/?q=Battery%20Maritime%20Building%2C%2010%20South%20St%2C%20New%20York" target="_blank">Battery Maritime Building &mdash; 10 South St</a></strong>, trajet 7 min. Arriv&eacute;e sur l&apos;&icirc;le vers 10h30-11h00.</div></div>
+<div class="moment-text">D&eacute;part <strong>10h00 ou 10h30</strong> vers <strong><a href="https://maps.google.com/?q=Governors%20Island%2C%20New%20York" target="_blank">Governors Island</a></strong> : m&eacute;tro depuis Gramercy Park direction Battery Park (ligne 4/5/6, 20 min). Ferry depuis <strong><a href="https://maps.app.goo.gl/JbpDT7tAU9uTjaBz6" target="_blank">Battery Maritime Building Slip 5</a></strong>, trajet 7 min. Arriv&eacute;e sur l&apos;&icirc;le vers 10h30-11h00. <a href="https://maps.app.goo.gl/Cou2kgcRW6aYaq5g9" target="_blank">&#128506; Acc&egrave;s &amp; infos Governors Island</a></div></div>
 <div class="moment apmidi"><div class="moment-header"><div class="moment-icon apmidi-icon">&#127969;</div><span class="moment-label">Apr&egrave;s-Midi</span></div>
 <div class="moment-text"><strong>Governors Island</strong> &mdash; cl&ocirc;ture du s&eacute;jour. V&eacute;los en libre-service, food trucks, <strong>vue panoramique exceptionnelle</strong> sur le skyline de Manhattan et la Statue de la Libert&eacute;. Dernier repas sur place. Ferry retour &agrave; <strong>14h00</strong> (arriv&eacute;e Manhattan 14h07) &mdash; m&eacute;tro retour vers Gramercy Park, arriv&eacute;e 14h45-15h00. Valises, d&eacute;part.</div></div>
 <div class="moment soir"><div class="moment-header"><div class="moment-icon soir-icon">&#9992;</div><span class="moment-label">Vol Retour</span></div>
@@ -476,7 +519,12 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
 </footer>
 <script>
 // ── Accordéon ──
-function tog(h){h.closest('.day-block').classList.toggle('open')}
+function tog(h){
+  const block=h.closest('.day-block');
+  const isOpen=block.classList.contains('open');
+  document.querySelectorAll('.day-block').forEach(b=>b.classList.remove('open'));
+  if(!isOpen) block.classList.add('open');
+}
 
 // ── Navigation directe ──
 function goTo(id){
@@ -508,10 +556,9 @@ window.addEventListener('scroll',()=>scrollBtn.classList.toggle('visible',window
     prog.classList.add('show');
     document.getElementById('progressLabel').textContent='Jour '+dayNum+' / 12';
     document.getElementById('progressFill').style.width=Math.round(dayNum/12*100)+'%';
-    // Surligner nav
+    // Surligner nav + ouvrir via goTo (accordéon exclusif)
     document.querySelectorAll('.nav-btn')[dayNum-1]?.classList.add('active');
-    // Ouvrir le bon jour
-    document.querySelectorAll('.day-block').forEach((b,i)=>b.classList.toggle('open',i===dayNum-1));
+    goTo('j'+dayNum);
   } else if(today>=FIN){
     el.textContent='Voyage terminé — que de beaux souvenirs ✨';
   }
