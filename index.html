@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e0e16" id="themeColorMeta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Voyage CHI·NY">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAASfUlEQVR42u2dd1wUZxrH351dlm0siFQRRCUgFoxiO2OAeCGW2KIeImqskBwaaxK9xBZznklI1GisYGwxauwao4Zo1KgREVFQUQREilSRXbbX+4Ocl7Czy9bZmdnn9+Ef3pmdeed9vvM8bx+GUOiHQCBrhUERgAAgEAAEAoBAABAIBACBACAQAAQCgEAgAAgEAIEAIBAABAIBQCAACAQAgQAgEAgAAgFAIOeKBUXQrMz0REt/Ep98AMqN4YKT6q1gBahydYBahcYKwzvimgAQNbhxkGkJvh0ARBw3TjEhSbIBAFHeYDQmiSYAtbAQac1DlXy6EEB/NgmF7EHRbNMKIBrYgAaPQEmAaPP60uBxKAYQzdChwaNRBiAao0Ppx6QGQC+K1UUGCij0vGQHyEUcD3UfnNQAuZrjoWIJYFB2ZNaLZ3foDAK6eSBAh0JlgkFJgSuiD0BAD+UYIlEIay4XQIdaBYVBoVDUFZHED2FADzBEbYCAHkozhAE9wBBVAQJ6aMAQBvQAQ9QDCOihDUMY0AMMUQkgoIdmDGHE0wOiUzljznpRQPQoW4zg1wLooVkgw4AeYIjsAEHVh8aVIYzg1wJEs9LGiHkJgB66BjKMAHpANA5kGGGvAoiWgQxzNPhAD70DGewTDSIlQOB+XMQJgQcCkQ8gcD+u44TAA4FIBhC4H5dyQvCxFaqKy2XjpquUGq1OR1g27Ly02RHup20bwbpVU5anHS4tqyOtOb29BN0ign7LekjM7ZgYln/pMxaLaXjo7TlbrucUEWYgsteB+Dz3jHXJA/qEfb9ldnjnQLJlL8DPc/yIflvTZvx2cnn62uR+vToTc1+tTldTL8Y99Oy5hMgSsKcHsjvdbDdWxtrkAX3Cmv8ViWXT52+/W1DuXGiCg9pGdQ3p3SN0YN+XOof6//lQbb145JQvnzdKCcjG4R3zorqGGKYPGvlJrRG2HGEm8taBWCzm2lWTX9CDEPIU8vZsfDd5UUbOnceEZUPA53QO9QvrGBAW6h8eFtijS3svT76xk/18hF8sm5jy/g69Xu/ojIma5LjpEqmSUDORkx6Ou9vG/0yNHRhpaM5v16ekLt559UahRSxyOW5arV6v1yMGYmKYmxuTxWKyWUw3NovHYQv4HAGfI+C7C/gcby+Bv69ngJ9ngJ+Xv6/QBC64ih0YOS0xZuf+S44uIrlchZ+uUFEyhNnRMXoIONvSZvZ5uZOxE1Rqzewluy5dKzDzgkGB3r8e/ZiwMtVotAkpGx0dar9e/fawwT1bJCqU6qi4JUQai3SV6LZtBHs3pZqgByFUWycueVJr/jUrqxrKKp8RGXy/WpnEdnOsd3fDa4LJ5EqC7UWuENY51H9r2owO7X1MnFP0uGba3K2m64mGupZdGBL0N4dmXq3W5heU3cgtuZFbnJP3WKXWOPR2bDaO7WQyFSUBsotLHDyo25crkwR8jolz8gvKZy5IbxRZ3My5ll2YOMb+ADU0Sm7llebml+bkld57UK5UaQizHJvFstoDxScfyExPzExPtD2KkcIDMRiM1Omvz501hMFgmDjt4tWC+cv2Wuelf79ZpNPpMYxhY1YfFlXlFZQVlVQXllQXllTXWegITcjXR+jB5zSKZCKxzJyuZDc33BBmlgdyc2My3dhMJouJYTZ2WzsfID7P/YvlE+Nje5g+bffB39ZsOKHTWdk8Foll9wsru3dpb/o0nU4vkSmaJAqdVhcc1NbwhBVpR27lOaQTYeQbvZe8NxIhpNfrJVKlQqlWqdRKlUajxTdwCF72IsICf9z3gSl7MzFvL/6LpuXZg4u37T5//GyORqN1GkC2xK9+vTp/viwxKNDbxDlare7Ttce+P3rNxnxu33u+W0SwSqVWKNUKpVqhUMsVKrlC1SRRiCXypia5WCKXSJXNXTi9ozoe2DbHWf7YQ8DxEHCs+C2Xww7vFGD++R3a+/zn4wnvzRqy/bsLh09mWRGCneaB3Nmshe8On5YYYzps1Tc0LVqx7/ebj2y/49kLeWcv5CGQgQL9vVYsGts9ov2/Vh+kBkDdI4PTlk9sMQ5gqCtZDz9ctb++oQlsTICs6+kgGiA/H+H8d4aNHd7XdH1Wq9Wt23Ym/btfCRgTADXrafVzJwBk/gQlLpc9Kylu1qTXjE1keaHKqob5y/beuVcGRiVS1o0B28cDma5BM5nY2OF956UM9fMRtnqpMxfuLF3zQ5NEARYlWDKrBtEcG8J4XPeEUf2nT4wN9Pdq9WSFUr16/fGDx6+7pv1OZ+Zm5RRJpAqJVCGVKdUarU6nNxbB5yYPmTPjjRaJSpWm52tLWu3paOff5uLxpbjlTyKAfLw9pvxjUNK4Vzw9uGb+ZNWXRw//eMNeGRDwOUqVWq3WkgEOJhMT8NyNTcBoVk2dqKZOZG4rJCLYMLHocbU5/WQYE7/2KZMpSQFQVNeQCaMHjBoa7c627OIyu85DmJs8ZNqEGFGTXCSWKRQqpUqj1eos4g83/d9L/iGRmhVeGQwGm83k8zhenjwPPufOvbKE5A32erpuEUGGiY9KaswyORN/BF3u3BDm5yMcPTR63Ih+nTqQ6BOInh5c812gOQrr6O/0h/L1Efri1SYflVSZ83M2241EHoiBYVwPr4y1ya/0D2disMqMCOG6H4RQYUm1OT/nuOMDJJUT6IEC/DxjB0Z+lBrP4QsZGOYbDGYlTrgVIIRQYXGV1QDJFSrrhsMsAAjDGFFdQ+IGRr42qGvkS0FW3KziacPWPecTRvXHnQ0OMlPRPTsaJlZWNVTVNJrzcyFeTJdY229iAUDRUR33bZlt3W3KKp9t3fXLsTM3tVrdW8P6AARWy9tLMCA6zDDdxFqwlvVCIc8wUSyROxyg7NslN3KLLV36dL+wcteBS6d+zrWoEQQypmF/78nEa0Zl3TIXIFwPRARACKGNGef2bko150ydTn/hyr3dBy9n3Sp2SkHvPnD50MmsJolcJlOp1BqVWmPRXKLPliaOfbNvi0RRk7zvG0vNv4g7m8XjufO47nwu215DeiPie+Gmm++BvPA8kNVr2SwDKOtWcatOqFEkPX4257tDV4icx45TJ7BqaPCFurzUDicQV9RbdBGlSqNUaey4zrCdf5veUaGG6aVlddW1Ils8UKNIRgRAJpyQTqe/ml145NSNzMv5JOn/tVpMJobb3/PEQoDsrjfjX8adPvXjL7nmX8SZHgjXCRUWV/10/s6xn7LNbAWQX1GRIbiLckrLnbm7A5fDnjohBvfQqXMWANS2jQcOQCKiAHrhhO49rAjyQjLx8xFv76JZRfXvMd1w02/nP3FirmYmxeFOZ8gvKH9cZsEquQA/T8PEWmtXB1gDUNat4pjRq6prRXTdRzw+tjtujL6VX+qsLPl4e8yaHId76OS5HIsu5Y8HkPnjuC1k5eCD+VU2yim6Z8eOITjDeQ+Knpo5jOoIzUseyuO6G6bL5aoTZ29ZEr8EXA7b+QDRWClTBuOm/3rlvrOyFN4pYPyofriH9h29atEyyw7BvrjpVocwAOgviggLjDPYEqRZJyyMFPaSh4Czcc1U3IFqpUpj6TYgHUNwANJpNVY7VwDoT2WBMVYtHo/bTs67X+aUDfYwjLHu0ym4IRUh9MOJ63XPLFuyEonXv6VWWb8lAwD0f00eP6hX91B8U53MckqWPkgdETOgC+6hJoli657zFvdQ4A1ja5QKAMhWdY8MXvTP4biHKqufHz2dTXyWxgyLnjkpztjRz785ZenKfAGf0y0CZ3G3BjyQjQoKaLMtbSZu8wQhtGXXL1YvHbdaI+J7rf7XBGNHs2+XHLLcKQ4e1BV3SwaVQuYcgJzypXu7y9/Xc8f6FN+2HrhHH5fVEu9+kie/9tUnk3CN3Vx3XrrmkKVLLpkYNiMJ358lzLN+kxdX32g8vFNAxroU3M5ZhJBOp1/y6UEi3Q8Tw5YuHDNp3Csmzln++WHcrucF7wwL9Pd6UlFfWl5fXvlM3CSTSJUSqUKn04eG+M5PGdo1PAi3CWbLwLMTADK2rARjMAjOSXxsj8+WJprYB2PH9xdz75YS6QtXf5RgrNb8R5b2XTz2U7axBv8YyyfrKaQ27SvtBIDcjawKwN133XGdK8sWvmW6uPMLyjeknyUmPwwGI2F0/8VzRpreoO3y7w/SNv9o7OjT6kYrbi1vek45gPBvymYTkRkMY4we2mfhu8P8fT1NnFbxtCFlUQYxW9YJ+JytaTNanep5517Z/GV7TUyLs2Z3BL1eJm6kiQcyVme0o2IGdFkyd1Sra7tEYtnMBemEfTNAIlWcOJPTq3uoiRK4ebskeVGG1OTSrcrqBktv3fS8Xqe16SWxTzPeooYYh4MPkLH1SnZUaXldk7SVyb919eK352y1aIKE7Tp0Kmty6mZj3crXsgtnLkiXtrbwz1IPpNNqGmsqbPXottZDLd/ZTmhkqaiXkO9oO5VVPkt6Z9P67WeNNaxKntQmJG8oeFRJvGPOvVs6dvq6vPstN7U59fOtd97fYc664/oGifl7C1fVNFaXPNBpNTZu1Ep0RyKXwza2A7e/r5CADGh1us07MxOSNxhuVX79ZtGElI02Tqa2RTV1okn/3HT8zM0/sqrVrV5/fNGKfWZWxfR6/e27T8QSuekuopo60Tff/jx2+jq1Um57nomuA/F57sbWaUhlxO2yfvdBxZipaz+cM2LSuFcYDIZKrVm79czO/ZecviGaUqX5cNX++w8rZyTFLVzx3c3bJRb9fHLq5ubOJA8PrpeQy+Gw2W4sNpvFdmOxmFhDo6SmXvysocnqzW5x2o+2fyuD0t+4fLV/xIykuDVfnzBzYTlhYjIxR6+ks4vh7POxFfhOKuVkL5PBYCoIAAJRHSB6DMtD/AIPBIIQBnJNgCCKuWD8Ag8EAoBAtAEIopirxS/wQCCSAQROyKXcD3ggkK2yz2AqAaSbljubOWZw+KvRwcEBQrYbJpGpKmslO47cyX9Ut2Z+bJ9ugWKJctyCY80nh4d6b/r4DYTQloO5R395iBAyPMd8Nf8WIbTreP6+0/cQQgIe+9jXYxFC237IjevXISLUWyZXz1p5pq5BhhDicVgZnwz39ebVNchmrTwjk6up635o4oG8PDibPh4ya1xPhVIzb03mmPeOLF57Mfd+TRtPDpHZSBga6enxly18dHr0xbfX1Rodj+s2f8ofe74mj3/Z15uHEPpqzw3C6KFYM57gmtDCqX07tBPKFJqVm6+UPhUp1dqSisbdJ/Mv3ywnsih5HNbkES33xiurEu8+kY8Q6tc98PW/hUaF+70ZE4YQOn25OOcecTOQHBcTKO+BvD05A6KCEEK/5ZRLZCpnZeNprUQmV4+IDWvnK2hx6IdzD+4X1yOEUif0fn9aPwYD1TyTbj+Ui2ghRwFEmBMKCRQ2r2h9WmdqpxyhwD0zPbH5r7kCZL7eS4rOTE/cnzbaxDliqfLguQIWE5v+VlSLQ3q9Pm1nllKt9eCzA30Fej36cleWTKGhgfuhRx2I8T87mTpJLFHGJx9o/pu9+mdH5ONI5sMGkTy2T0h4hzYtDlXUNDUHMoTQ6ctFtx/UIrrIgQAR44TKqkTN6AT5eTi3KJUq7Z6TdxkMNGtcT8OjhaV/rPorfELoqg9Ht4gxwp7BQWoQKa7nVSKEXo0OFvDYjrjFxu9z4pMPTPzgRKtnnrlSUl4tfqmDN0ncAwFVCMcCRExX0Lo92U+einkc1srUQaHtPNluzA7thFNGdo+JJvo7eDqdfsfRPLJFGYdaASMm9w59FZ6LFbNXn8s4cofHYW34KP7kN+PXffh6vx6Bz5ucsK3z1dyKe8X1ZOCGmO5ch/REG3OksO6H+ODl6DInog4E3NAyeBHajIdRevoFL0IBAoZoSQ9ySkciMESnsiUUIKgM0a+cMac8GzghGgQvp4UwYIg29CBnDaYCQ/SgBzlxNB4YogE9yLnTOYAhqtODnD4fCBiiND2IDBPKgCHq0oNIMiMRGKIoPYg8U1qBISrSg4iZzmFp0SDos6ZO+ZBrUv2LcgFXRJW3i3SrMoAhavlmcoUwCGeUKwfyrgsDV0SJt4i8HsiQHpdyRVR5cLID5JrhjELPSw2AXMcVUe4xKQMQ7TGi6KNRDCBaYkTpx6EkQLTBiAaPQGGAKG0D2jhRygNkaA8ym4Qq+XQ5gHDNQx4LkTZjABCpDUZjbmgOkAkTOtSQBN8OAHI+SbbY2BHXBIDoAJMtcrW5A64IkL2ogmmTABDIVsHXekAAEAgAAgFAIAAIBAKAQAAQCAACAUAgEAAEAoBAABAIAAKBACAQAAQCgEAAEAgEAIFs138B0okiZduRQgMAAAAASUVORK5CYII=">
 <title>Voyage Chicago / New-York 2026</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
@@ -15,6 +22,27 @@
   --chicago:#4a9eda;--newyork:#6ec97a;
   --matin:#d4a843;--apmidi:#4a9eda;--soir:#9b6bbf;
 }
+/* ═══ THÈME CLAIR — lisibilité plein soleil ═══ */
+body.light{
+  --gold:#8a6a2e;--gold-light:#6b4f1f;
+  --bg:#f5f1e8;--surface:#fffdf7;--surface2:#efe9db;
+  --border:rgba(120,90,40,0.28);
+  --text:#1e1a12;--text-muted:#5a5040;
+  --chicago:#1f6fb0;--newyork:#2f8a3f;
+  --matin:#a06a10;--apmidi:#1f6fb0;--soir:#6b3d99;
+}
+body.light .day-info .day-name,
+body.light .fiche-body h2,
+body.light .fiche-body .card-h,
+body.light .day-info .day-weekday{color:#1e1a12}
+body.light .moment-text{color:#2a2418}
+body.light .moment-text strong,body.light .fiche-body strong{color:#000}
+body.light .moment-text a{color:#8a5a1e;border-bottom-color:rgba(138,90,30,.5)}
+body.light .moment-text a[href*="docs.google.com"]{color:#1f5fb0;border-bottom-color:rgba(31,95,176,.5)}
+body.light .fiche-body p,body.light .fiche-body li{color:#2a2418}
+body.light .day-arrow{color:#8a7550}
+body.light .hdr-half img{filter:brightness(0.75)}
+body.light .theme-toggle{background:#fffdf7;border-color:rgba(120,90,40,.4)}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
 
 /* ═══ HEADER ═══ */
@@ -169,6 +197,15 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
 /* ═══ SCROLL TO TOP ═══ */
 .scroll-top{position:fixed;bottom:22px;right:18px;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#0e0e16;border:none;font-size:18px;font-weight:700;cursor:pointer;z-index:200;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,0.5);opacity:0;pointer-events:none;transition:opacity .25s}
 .scroll-top.visible{opacity:1;pointer-events:auto}
+.theme-toggle{
+  position:fixed;bottom:22px;left:18px;width:44px;height:44px;border-radius:50%;
+  background:var(--surface2);color:var(--gold);border:1px solid var(--border);
+  font-size:19px;cursor:pointer;z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 14px rgba(0,0,0,0.4);transition:background .2s,transform .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.theme-toggle:active{transform:scale(0.92)}
 
 /* ═══ PROGRESS BAR ═══ */
 .trip-progress{background:var(--surface2);padding:9px 16px;border-bottom:1px solid var(--border);display:none;align-items:center;gap:12px}
@@ -195,6 +232,103 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
 }
 .day-nav-btn:hover{background:rgba(201,169,110,0.12);color:var(--gold-light);border-color:rgba(201,169,110,0.35)}
 .day-nav-btn:active{background:var(--gold);color:#0e0e16;border-color:var(--gold)}
+
+/* ═══ FICHES / DOCS INTÉGRÉS ═══ */
+.doc-btn{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  background:rgba(201,169,110,0.12);color:#e8d5a3;
+  border:1px solid rgba(201,169,110,0.4);border-radius:8px;
+  padding:7px 13px;font-size:13.5px;font-weight:600;font-family:inherit;
+  margin-top:4px;transition:background .15s,border-color .15s;
+  -webkit-tap-highlight-color:transparent;min-height:36px;
+}
+.doc-btn:hover{background:rgba(201,169,110,0.22);border-color:rgba(201,169,110,0.65)}
+.doc-btn:active{background:rgba(201,169,110,0.32)}
+
+.fiche-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(6,6,10,0.82);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  display:none;align-items:flex-start;justify-content:center;
+  padding:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.fiche-overlay.open{display:flex}
+.fiche-modal{
+  background:var(--surface);width:100%;max-width:640px;min-height:100%;
+  border-left:1px solid var(--border);border-right:1px solid var(--border);
+  position:relative;
+}
+@media(min-width:680px){
+  .fiche-modal{min-height:auto;margin:32px 0;border-radius:16px;border:1px solid var(--border);
+    box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+}
+.fiche-topbar{
+  position:sticky;top:0;z-index:5;
+  background:rgba(22,22,31,0.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:13px 16px;
+}
+.fiche-close{
+  background:var(--surface2);border:1px solid var(--border);color:#e2e2ec;
+  width:40px;height:40px;min-width:40px;border-radius:50%;font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s;-webkit-tap-highlight-color:transparent;flex-shrink:0;
+}
+.fiche-close:hover{background:#2a2a3a}
+.fiche-close:active{background:var(--gold);color:#0e0e16}
+.fiche-gdoc{
+  font-size:12px;color:#8ab4f8;text-decoration:none;
+  border:1px solid rgba(138,180,248,0.35);border-radius:20px;
+  padding:8px 13px;display:inline-flex;align-items:center;gap:5px;
+  transition:background .15s;min-height:36px;-webkit-tap-highlight-color:transparent;
+}
+.fiche-gdoc:hover{background:rgba(138,180,248,0.12)}
+
+.fiche-body{display:none;padding:20px 20px 60px}
+.fiche-body.active{display:block}
+.fiche-body h2{
+  font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#fff;
+  line-height:1.2;margin-bottom:6px;
+}
+.fiche-body .fiche-sub{font-size:13px;color:var(--gold);font-style:italic;margin-bottom:20px;letter-spacing:.3px}
+.fiche-body h3{
+  font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold-light);margin:24px 0 10px;padding-bottom:7px;
+  border-bottom:1px solid var(--border);
+}
+.fiche-body h3:first-of-type{margin-top:4px}
+.fiche-body p{font-size:14.5px;line-height:1.7;color:#d0d0e8;margin-bottom:12px}
+.fiche-body strong{color:#f2f2fa;font-weight:600}
+.fiche-body ul{list-style:none;margin:0 0 14px}
+.fiche-body li{
+  font-size:14px;line-height:1.65;color:#d0d0e8;
+  padding:5px 0 5px 20px;position:relative;
+}
+.fiche-body li::before{content:"";position:absolute;left:2px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.fiche-body a{color:#e0b96a;text-decoration:none;border-bottom:1px solid rgba(224,185,106,.4)}
+.fiche-body a:hover{color:#f5d08a}
+.fiche-card{
+  background:var(--surface2);border:1px solid var(--border);border-radius:12px;
+  padding:15px 16px;margin-bottom:12px;
+}
+.fiche-card .card-h{font-size:15px;font-weight:600;color:#fff;margin-bottom:4px}
+.fiche-card .card-meta{font-size:12.5px;color:var(--gold);margin-bottom:8px}
+.fiche-card p{margin-bottom:8px;font-size:13.5px}
+.fiche-card p:last-child{margin-bottom:0}
+.fiche-time{
+  display:inline-block;background:rgba(201,169,110,0.15);color:var(--gold-light);
+  font-size:12px;font-weight:700;padding:2px 9px;border-radius:12px;margin-right:8px;
+  font-variant-numeric:tabular-nums;
+}
+.fiche-note{
+  background:rgba(74,158,218,0.1);border:1px solid rgba(74,158,218,0.28);
+  border-radius:10px;padding:12px 14px;font-size:13px;color:#bcd6f0;line-height:1.6;margin-top:16px;
+}
+.fiche-tip{
+  background:rgba(212,168,67,0.1);border:1px solid rgba(212,168,67,0.28);
+  border-radius:10px;padding:12px 14px;font-size:13px;color:#e8d5a3;line-height:1.6;margin-top:16px;
+}
+body.fiche-locked{overflow:hidden}
 </style>
 </head>
 <body>
@@ -279,7 +413,7 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
 <div class="moment matin"><div class="moment-header"><div class="moment-icon matin-icon">&#9728;</div><span class="moment-label">Matin</span></div>
 <div class="moment-text">Pr&eacute;parer le pique-nique. D&eacute;part du logement <strong>9h00</strong> dernier d&eacute;lai pour RDV <strong>10h00</strong> avec Ann &agrave; l&apos;int&eacute;rieur du <strong><a href="https://maps.google.com/?q=Chicago%20Cultural%20Center%2C%2078%20E%20Washington%20St%2C%20Chicago" target="_blank">Chicago Cultural Center</a></strong>, au bureau apr&egrave;s avoir pass&eacute; l&apos;entr&eacute;e (angle de Michigan Avenue et Randolph Street).</div></div>
 <div class="moment apmidi"><div class="moment-header"><div class="moment-icon apmidi-icon">&#127774;</div><span class="moment-label">Apr&egrave;s-Midi</span></div>
-<div class="moment-text">Pique-nique vers <strong>13h/14h00</strong> au <strong><a href="https://maps.google.com/?q=Millennium%20Park%2C%20Chicago" target="_blank">Millenium Park</a></strong> avec vue sur The Bean. Visite de l&apos;<strong><a href="https://maps.google.com/?q=Art%20Institute%20of%20Chicago%2C%20111%20S%20Michigan%20Ave" target="_blank">Art Institute of Chicago</a></strong> : Section 1 &mdash; Architecture de Sullivan / Section 2 &mdash; Impressionisme et post-impressionisme. <a href="https://docs.google.com/document/d/1jw1NEJxK8TU3x09RecBzM78hPbKk7Lbf/edit">&#128196; Guide Art Institute</a></div></div>
+<div class="moment-text">Pique-nique vers <strong>13h/14h00</strong> au <strong><a href="https://maps.google.com/?q=Millennium%20Park%2C%20Chicago" target="_blank">Millenium Park</a></strong> avec vue sur The Bean. Visite de l&apos;<strong><a href="https://maps.google.com/?q=Art%20Institute%20of%20Chicago%2C%20111%20S%20Michigan%20Ave" target="_blank">Art Institute of Chicago</a></strong> : Section 1 &mdash; Architecture de Sullivan / Section 2 &mdash; Impressionisme et post-impressionisme. <span class="doc-btn" onclick="openFiche('art')">&#128196; Guide Art Institute</span></div></div>
 <div class="moment soir"><div class="moment-header"><div class="moment-icon soir-icon">&#9918;</div><span class="moment-label">Soir</span></div>
 <div class="moment-text">D&eacute;part de l&apos;Art Institute &agrave; <strong>18h</strong> dernier carat &mdash; <a href="https://www.google.com/maps/dir/Art+Institute+of+Chicago,+111+S+Michigan+Ave,+Chicago,+IL+60603,+%C3%89tats-Unis/Wrigley+Field,+1060+W+Addison+St,+Chicago,+IL+60613,+%C3%89tats-Unis/@41.913127,-87.6806018,13z/data=!4m14!4m13!1m5!1m1!1s0x880e2ca3e2d94695:0x4829f3cc9ca2d0de!2m2!1d-87.6223504!2d41.8796031!1m5!1m1!1s0x880fd3b2e59adf21:0x1cea3ee176ddd646!2m2!1d-87.6553327!2d41.9484384!3e3?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank">&#128506; Trajet Art Institute &rarr; stade</a>. Match &agrave; <strong>19h05</strong> : <strong>CUBS VS Detroit Tigers</strong> (Baseball) &agrave; <strong><a href="https://maps.google.com/?q=Wrigley%20Field%2C%201060%20W%20Addison%20St%2C%20Chicago" target="_blank">Wrigley Field</a></strong> &mdash; Section 408L, Row 3, Seats 14 &amp; 15 &mdash; stade mythique, exp&eacute;rience sports US absolue.</div></div>
 </div></div>
@@ -299,9 +433,9 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
   <a class="lieu-badge" href="https://maps.google.com/?q=Potbelly%20Sandwich%20Shop%2C%2057%20E%20Chicago%20Ave%2C%20Chicago" target="_blank">&#127829; Potbelly Sandwich Shop</a>
 </div>
 <div class="moment matin"><div class="moment-header"><div class="moment-icon matin-icon">&#128676;</div><span class="moment-label">Matin</span></div>
-<div class="moment-text">Pr&eacute;parer le pique-nique. D&eacute;part <strong>9h00</strong> pour RDV <strong>10h00</strong> pour la sortie can&ouml;e avec <strong>Kayac Chicago</strong> sur la Chicago River. <a href="https://docs.google.com/document/d/1XBZlL3jadYzILocnqdKQrO79zv5ydeRu/edit#bookmark=id.6kzr5xob2dp8">&#128196; Document de r&eacute;servation Kayac</a></div></div>
+<div class="moment-text">Pr&eacute;parer le pique-nique. D&eacute;part <strong>9h00</strong> pour RDV <strong>10h00</strong> pour la sortie can&ouml;e avec <strong>Kayac Chicago</strong> sur la Chicago River. <span class="doc-btn" onclick="openFiche('kayak')">&#128196; Trajet vers Kayak Chicago</span></div></div>
 <div class="moment apmidi"><div class="moment-header"><div class="moment-icon apmidi-icon">&#127774;</div><span class="moment-label">Apr&egrave;s-Midi</span></div>
-<div class="moment-text">Pique-nique vers <strong>13h/14h00</strong>. &Agrave; la sortie, promenade sur le <strong>Magnificent Mile</strong> : <a href="https://maps.google.com/?q=Tribune%20Tower%2C%20435%20N%20Michigan%20Ave%2C%20Chicago" target="_blank">Tribune Tower</a> &middot; <a href="https://maps.google.com/?q=Chicago%20Water%20Tower%2C%20806%20N%20Michigan%20Ave%2C%20Chicago" target="_blank">Water Tower</a> &middot; <a href="https://www.google.com/maps/place/Pumping+Station/@41.8974113,-87.6261206,17z/data=!3m1!5s0x880fd35483aad14d:0x60ba6e1415698156!4m14!1m7!3m6!1s0x880fd3537ba186cf:0x8fe64b9c88200bd5!2sPumping+Station!8m2!3d41.8974073!4d-87.6235403!16s%2Fm%2F02r673t!3m5!1s0x880fd3537ba186cf:0x8fe64b9c88200bd5!8m2!3d41.8974073!4d-87.6235403!16s%2Fm%2F02r673t?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank">Chicago Avenue Pumping Station</a>. <a href="https://docs.google.com/document/d/1GF16fIn3XHbNQYPh7Yiaw1GZdnyXv753envUsVqcw5k/edit?tab=t.0">&#128196; Guide Magnificent Mile</a></div></div>
+<div class="moment-text">Pique-nique vers <strong>13h/14h00</strong>. &Agrave; la sortie, promenade sur le <strong>Magnificent Mile</strong> : <a href="https://maps.google.com/?q=Tribune%20Tower%2C%20435%20N%20Michigan%20Ave%2C%20Chicago" target="_blank">Tribune Tower</a> &middot; <a href="https://maps.google.com/?q=Chicago%20Water%20Tower%2C%20806%20N%20Michigan%20Ave%2C%20Chicago" target="_blank">Water Tower</a> &middot; <a href="https://www.google.com/maps/place/Pumping+Station/@41.8974113,-87.6261206,17z/data=!3m1!5s0x880fd35483aad14d:0x60ba6e1415698156!4m14!1m7!3m6!1s0x880fd3537ba186cf:0x8fe64b9c88200bd5!2sPumping+Station!8m2!3d41.8974073!4d-87.6235403!16s%2Fm%2F02r673t!3m5!1s0x880fd3537ba186cf:0x8fe64b9c88200bd5!8m2!3d41.8974073!4d-87.6235403!16s%2Fm%2F02r673t?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank">Chicago Avenue Pumping Station</a>. <span class="doc-btn" onclick="openFiche('mile')">&#128196; Guide Magnificent Mile</span></div></div>
 <div class="moment soir"><div class="moment-header"><div class="moment-icon soir-icon">&#9875;</div><span class="moment-label">Soir</span></div>
 <div class="moment-text">D&icirc;ner &agrave; <strong><a href="https://maps.google.com/?q=Potbelly%20Sandwich%20Shop%2C%2057%20E%20Chicago%20Ave%2C%20Chicago" target="_blank">Potbelly Sandwich Shop &mdash; 57 E Chicago Ave</a></strong> puis ballade et repos &agrave; <strong><a href="https://maps.google.com/?q=Navy%20Pier%2C%20600%20E%20Grand%20Ave%2C%20Chicago" target="_blank">Navy Pier</a></strong> au bord du lac Michigan.</div></div>
 </div></div>
@@ -325,7 +459,7 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
 <div class="moment apmidi"><div class="moment-header"><div class="moment-icon apmidi-icon">&#127761;</div><span class="moment-label">Apr&egrave;s-Midi</span></div>
 <div class="moment-text">Pique-nique vers <strong>13h00</strong> en front de lac. Visite du <strong><a href="https://maps.google.com/?q=Chicago%20History%20Museum%2C%201601%20N%20Clark%20St%2C%20Chicago" target="_blank">Chicago History Museum</a></strong> situ&eacute; dans le parc. Finir &agrave; la <strong><a href="https://maps.google.com/?q=North%20Avenue%20Beach%2C%20Chicago" target="_blank">plage de North Avenue Beach</a></strong> pour se baigner avant de <a href="https://maps.google.com/?q=2915%20N%20Ridgeway%20Ave%2C%20Chicago" target="_blank">rentrer au logement</a> : pr&eacute;paration des valises et rangement.</div></div>
 <div class="moment soir"><div class="moment-header"><div class="moment-icon soir-icon">&#127836;</div><span class="moment-label">Soir</span></div>
-<div class="moment-text">Derni&egrave;re soir&eacute;e &agrave; Chicago dans notre quartier <strong><a href="https://maps.google.com/?q=Avondale%2C%20Chicago%2C%20IL" target="_blank">Avondale</a></strong> &mdash; quartier authentique, loin des touristes. <a href="https://docs.google.com/document/d/1HrtFsm-JbpKZCiM_Qr6UrQK__t6VgGwVh3iyU3LIenE/edit?tab=t.0">&#128196; Guide Programme Avondale</a></div></div>
+<div class="moment-text">Derni&egrave;re soir&eacute;e &agrave; Chicago dans notre quartier <strong><a href="https://maps.google.com/?q=Avondale%2C%20Chicago%2C%20IL" target="_blank">Avondale</a></strong> &mdash; quartier authentique, loin des touristes. <span class="doc-btn" onclick="openFiche('avondale')">&#128196; Guide Programme Avondale</span></div></div>
 </div></div>
 </section>
 <div class="flight-divider"><div class="fd-line"></div><div class="fd-text">&#9992; Vol Chicago &rarr; New York &ndash; JFK</div><div class="fd-line"></div></div>
@@ -419,7 +553,7 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
 <div class="moment matin"><div class="moment-header"><div class="moment-icon matin-icon">&#127774;</div><span class="moment-label">Lever du soleil</span></div>
 <div class="moment-text"><strong><a href="https://maps.google.com/?q=Brooklyn%20Bridge%2C%20New%20York" target="_blank">Brooklyn Bridge au lever du soleil</a></strong> : d&eacute;part DUMBO vers <strong>5h30</strong> (Metro F/A jusqu&apos;&agrave; High St). Traverser depuis l&apos;entr&eacute;e c&ocirc;t&eacute; Brooklyn en direction Manhattan &mdash; lumi&egrave;re dor&eacute;e, quasi vide de touristes. Petit d&eacute;jeuner au retour &agrave; <strong><a href="https://www.google.com/maps/place/Squire%27s+Diner/@40.7102211,-74.0079889,16.75z/data=!4m14!1m7!3m6!1s0x89c259fded265645:0x575087e4182637d8!2sZAZA!8m2!3d40.7084781!4d-74.013525!16s%2Fg%2F11pf8gn3v5!3m5!1s0x89c25a3cd773e9d1:0x621d70027420ee41!8m2!3d40.7088676!4d-74.0039463!16s%2Fg%2F1td48x4m?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank">Squire&apos;s Diner</a></strong>.</div></div>
 <div class="moment apmidi"><div class="moment-header"><div class="moment-icon apmidi-icon">&#127912;</div><span class="moment-label">Apr&egrave;s-Midi</span></div>
-<div class="moment-text"><strong><a href="https://maps.google.com/?q=Metropolitan%20Museum%20of%20Art%2C%201000%205th%20Ave%2C%20New%20York" target="_blank">Metropolitan Museum of Art (The MET)</a></strong> &mdash; 1000 5th Ave, Upper East Side. Remonter en m&eacute;tro apr&egrave;s le pont (4/5/6, station 86th St). Pr&eacute;voir <strong>3 &agrave; 4h minimum</strong> : aile &eacute;gyptienne avec le temple de Dendur, impressionisme europ&eacute;en, art am&eacute;ricain. <a href="https://docs.google.com/document/d/1nTHjwrmlKsMxg5dxLMckAeqzB6OWUnVUJpPtzccGH2I/edit?usp=sharing" target="_blank">&#128196; Guide visite du MET</a> — En fin de visite, monter au <strong><a href="https://www.metmuseum.org/visit/dining" target="_blank">Cantor Roof Garden Bar</a></strong> pour un verre avec vue panoramique sur Central Park. ⚠️ Dimanche : fermeture à <strong>16h30</strong>.</div></div>
+<div class="moment-text"><strong><a href="https://maps.google.com/?q=Metropolitan%20Museum%20of%20Art%2C%201000%205th%20Ave%2C%20New%20York" target="_blank">Metropolitan Museum of Art (The MET)</a></strong> &mdash; 1000 5th Ave, Upper East Side. Remonter en m&eacute;tro apr&egrave;s le pont (4/5/6, station 86th St). Pr&eacute;voir <strong>3 &agrave; 4h minimum</strong> : aile &eacute;gyptienne avec le temple de Dendur, impressionisme europ&eacute;en, art am&eacute;ricain. <span class="doc-btn" onclick="openFiche('met')">&#128196; Guide visite du MET</span> — En fin de visite, monter au <strong><a href="https://www.metmuseum.org/visit/dining" target="_blank">Cantor Roof Garden Bar</a></strong> pour un verre avec vue panoramique sur Central Park. ⚠️ Dimanche : fermeture à <strong>16h30</strong>.</div></div>
 <div class="moment soir"><div class="moment-header"><div class="moment-icon soir-icon">&#127927;</div><span class="moment-label">Soir</span></div>
 <div class="moment-text">RDV <strong>17h30</strong> / Soir&eacute;e jazz en <strong>Greenwich Village</strong> : <strong><a href="https://maps.google.com/?q=Smalls%20Jazz%20Club%2C%20183%20W%2010th%20St%2C%20New%20York" target="_blank">Smalls Jazz Club &mdash; 183 W 10th St</a></strong> &mdash; ambiance intimiste, pas de minimum de consommation.</div></div>
 </div></div>
@@ -463,7 +597,7 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
 <div class="moment apmidi"><div class="moment-header"><div class="moment-icon apmidi-icon">&#127748;</div><span class="moment-label">Apr&egrave;s-Midi</span></div>
 <div class="moment-text">Reprendre le m&eacute;tro pour <strong><a href="https://maps.google.com/?q=Flushing%20Meadows%20Corona%20Park%2C%20Queens%2C%20New%20York" target="_blank">Flushing Meadows&ndash;Corona Park</a></strong> : &eacute;norme parc avec l&apos;<strong>Unisphere</strong> (globe g&eacute;ant de l&apos;Exposition Universelle 1964), stades, ambiance tr&egrave;s &laquo; New York r&eacute;el &raquo;. D&eacute;part direction <strong><a href="https://maps.google.com/?q=Rockaway%20Beach%2C%20Queens%2C%20New%20York" target="_blank">Rockaway Beach</a></strong> vers 15h/15h30.</div></div>
 <div class="moment soir"><div class="moment-header"><div class="moment-icon soir-icon">&#9973;</div><span class="moment-label">Soir</span></div>
-<div class="moment-text">Retour de <strong>Rockaway Beach par Ferry</strong> &mdash; trajet scenic longeant le littoral. Ballade dans le sud de Manhattan &agrave; l&apos;arriv&eacute;e. <a href="https://docs.google.com/document/d/1_QKexoodRF2MHtrFyN9wHt0xQQDEJpO9D1BgHJhlbN0/edit?usp=sharing" target="_blank">&#128196; Horaires et conseils pour le Ferry vers Manhattan</a></div></div>
+<div class="moment-text">Retour de <strong>Rockaway Beach par Ferry</strong> &mdash; trajet scenic longeant le littoral. Ballade dans le sud de Manhattan &agrave; l&apos;arriv&eacute;e. <span class="doc-btn" onclick="openFiche('ferry')">&#128196; Horaires et conseils pour le Ferry vers Manhattan</span></div></div>
 </div></div>
 
 <!-- J11 -->
@@ -513,11 +647,208 @@ footer p:first-child{font-family:'Playfair Display',serif;font-style:italic;font
 
 </section>
 <button id="scrollTop" class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
+<button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Changer de thème">☀</button>
+
+<!-- ═══════════════ FICHES INTÉGRÉES (hors-ligne) ═══════════════ -->
+<div id="ficheOverlay" class="fiche-overlay" onclick="if(event.target===this)closeFiche()">
+<div class="fiche-modal">
+  <div class="fiche-topbar">
+    <a id="ficheGdoc" class="fiche-gdoc" href="#" target="_blank" rel="noopener">&#128279; Ouvrir dans Google Docs</a>
+    <button class="fiche-close" onclick="closeFiche()" aria-label="Fermer">&#10005;</button>
+  </div>
+
+  <!-- 1. ART INSTITUTE -->
+  <div class="fiche-body" id="fiche-art" data-gdoc="https://docs.google.com/document/d/1jw1NEJxK8TU3x09RecBzM78hPbKk7Lbf/edit">
+    <h2>Art Institute of Chicago</h2>
+    <div class="fiche-sub">Lundi 20 juillet — après-midi · sélection sur mesure</div>
+    <p>Deux sections majeures + une touche architecture, dans l'ordre de visite idéal. Comptez <strong>2h à 2h30 maximum</strong>, ce qui laisse du temps avant la Red Line vers Wrigley Field.</p>
+    <h3>Section 1 — Architecture de Sullivan · 30 min</h3>
+    <p>À faire en premier. Les salles de négoce reconstituées de la bourse de Chicago de <strong>Louis Sullivan</strong> (1894). Court, spectaculaire, et cela donne un œil différent pour le canoë architecture du lendemain — une mise en contexte idéale pour comprendre pourquoi Chicago est la capitale mondiale de l'architecture moderne.</p>
+    <h3>Section 2 — Impressionnisme &amp; post-impressionnisme · 1h30</h3>
+    <p>C'est là que le musée est absolument imbattable. À voir dans cet ordre :</p>
+    <ul>
+      <li><strong>Un dimanche après-midi à la Grande Jatte</strong> — Seurat. Tableau monumental, chef-d'œuvre du pointillisme ; l'original produit un impact très différent des reproductions.</li>
+      <li><strong>Paris Street, Rainy Day</strong> — Caillebotte. L'une des plus belles peintures urbaines jamais réalisées.</li>
+      <li><strong>La Chambre à Arles</strong> — Van Gogh. L'une des trois versions existantes dans le monde.</li>
+      <li><strong>Les Meules</strong> — Monet. Plusieurs versions réunies, effet d'ensemble saisissant.</li>
+      <li><strong>Deux danseuses sur scène</strong> — Degas.</li>
+    </ul>
+    <div class="fiche-tip">Ordre recommandé : Sullivan (architecture) → puis directement Impressionnisme.</div>
+  </div>
+
+  <!-- 2. KAYAK TRANSPORT -->
+  <div class="fiche-body" id="fiche-kayak" data-gdoc="https://docs.google.com/document/d/1XBZlL3jadYzILocnqdKQrO79zv5ydeRu/edit">
+    <h2>Trajet vers Kayak Chicago</h2>
+    <div class="fiche-sub">Mardi 21 juillet — matin · arrivée visée 10h00</div>
+    <p>Itinéraire en transports en commun entre <strong>2915 N Ridgeway Ave</strong> et <strong>1220 W Le Moyne St</strong> (Kayak Chicago). Départ conseillé <strong>9h09</strong> pour une arrivée estimée vers <strong>9h43</strong> (marge ~17 min).</p>
+    <h3>Étapes</h3>
+    <ul>
+      <li><span class="fiche-time">09h09</span><strong>Marche</strong> — Ridgeway Ave → Milwaukee &amp; Lawndale (~5 min, 400 m)</li>
+      <li><span class="fiche-time">09h14</span><strong>Bus CTA 56</strong> — Milwaukee &amp; Lawndale → Milwaukee &amp; North Ave/Damen (~13 min)</li>
+      <li><span class="fiche-time">09h27</span><strong>Marche</strong> — correspondance vers North Ave &amp; Milwaukee/Damen (~1 min)</li>
+      <li><span class="fiche-time">09h28</span><strong>Bus CTA 72</strong> — North Ave &amp; Milwaukee/Damen → North Ave &amp; Sheffield (~8 min)</li>
+      <li><span class="fiche-time">09h36</span><strong>Marche finale</strong> — North Ave &amp; Sheffield → Kayak Chicago (~7 min, 550 m)</li>
+    </ul>
+    <div class="fiche-note">Les horaires de passage des bus peuvent varier selon le trafic. Une vérification le matin même dans Google Maps, Transit ou sur le site de la CTA reste recommandée.</div>
+  </div>
+
+  <!-- 3. MAGNIFICENT MILE -->
+  <div class="fiche-body" id="fiche-mile" data-gdoc="https://docs.google.com/document/d/1GF16fIn3XHbNQYPh7Yiaw1GZdnyXv753envUsVqcw5k/edit">
+    <h2>Parcours Magnificent Mile</h2>
+    <div class="fiche-sub">Mardi 21 juillet — après-midi · du sud vers le nord · ~1h15-1h30</div>
+    <p>Après le canoë sur la Chicago River, l'après-midi explore le Magnificent Mile. Les 3 sites sont alignés sur le même axe, à quelques centaines de mètres l'un de l'autre.</p>
+    <h3>Étape 1 — Tribune Tower · 20-30 min</h3>
+    <div class="fiche-card">
+      <div class="card-h">435 N Michigan Avenue</div>
+      <div class="card-meta">À 5 min à pied du site canoë (direction nord)</div>
+      <p>Gratte-ciel néo-gothique de 141 m (1925), ancien siège du Chicago Tribune, aujourd'hui résidences de luxe.</p>
+      <p><strong>À ne pas manquer :</strong> les pierres incrustées dans la façade au niveau sol (Notre-Dame de Paris, Colisée de Rome, Taj Mahal, Grande Muraille, Parthénon, Arc de Triomphe...), et la vue sur la Chicago River depuis le pont adjacent.</p>
+    </div>
+    <p style="font-size:13px;color:var(--gold)">↓ Remonter Michigan Avenue vers le nord (~800 m, ~10 min)</p>
+    <h3>Étape 2 — Chicago Water Tower · 20-30 min</h3>
+    <div class="fiche-card">
+      <div class="card-h">806 N Michigan Avenue</div>
+      <div class="card-meta">Galerie : lun-sam 10h-18h30 / dim 10h-17h · entrée gratuite</div>
+      <p>Tour en calcaire néo-gothique (1869), l'une des rares survivantes du Grand Incendie de 1871. Classée monument historique national, symbole de la résilience de Chicago.</p>
+      <p><strong>À ne pas manquer :</strong> galerie d'art intérieure (artistes chicagoans, gratuit), et le contraste entre l'architecture du XIXe et les gratte-ciels modernes.</p>
+    </div>
+    <p style="font-size:13px;color:var(--gold)">↓ Traverser Michigan Avenue (juste en face, côté est)</p>
+    <h3>Étape 3 — Pumping Station · 15-20 min</h3>
+    <div class="fiche-card">
+      <div class="card-h">821 N Michigan Avenue</div>
+      <div class="card-meta">Face à la Water Tower, côté est</div>
+      <p>Station de pompage néo-gothique (1869), même architecte que la Water Tower. <strong>Toujours en activité</strong> — elle alimente encore Chicago en eau potable depuis le lac Michigan.</p>
+      <p><strong>Bon à savoir :</strong> le Chicago Visitor Center est à l'intérieur — idéal pour récupérer plans et brochures gratuits.</p>
+    </div>
+    <div class="fiche-tip">Vous êtes au cœur du Magnificent Mile. Navy Pier est à ~15 min à pied vers l'est pour la suite de la soirée.</div>
+  </div>
+
+  <!-- 4. AVONDALE -->
+  <div class="fiche-body" id="fiche-avondale" data-gdoc="https://docs.google.com/document/d/1HrtFsm-JbpKZCiM_Qr6UrQK__t6VgGwVh3iyU3LIenE/edit">
+    <h2>Soirée à Avondale</h2>
+    <div class="fiche-sub">Mercredi 22 juillet — soir · dernière soirée à Chicago · 20h00-22h30</div>
+    <p>Une soirée très locale, à pied ou en court trajet, en privilégiant l'ambiance plutôt que les monuments. Avondale se ressent : bars, salles de concert, lumières de Milwaukee et Elston, une vraie énergie de Chicago du soir.</p>
+    <h3>Programme conseillé</h3>
+    <ul>
+      <li><span class="fiche-time">20h00</span><strong>Parachute HiFi</strong> — manger sur le pouce (3500 N Elston Ave, ouvert mer 17h-23h). Base idéale pour démarrer sans stress.</li>
+      <li><span class="fiche-time">20h30</span><strong>Flânerie dans Avondale</strong> — rues autour d'Elston, Kedzie et Belmont. Arrêt possible bière rapide chez Revolution Brewing (3340 N Kedzie Ave, ouvert jusqu'à 21h).</li>
+      <li><span class="fiche-time">21h15</span><strong>Sleeping Village</strong> — salle-club ~350 places (3734 W Belmont Ave), programmation régulière, ambiance de petit lieu vivant.</li>
+    </ul>
+    <h3>Bonus — Rosa's Lounge</h3>
+    <div class="fiche-card">
+      <div class="card-h">🎷 Rosa's Lounge — club blues du quartier</div>
+      <div class="card-meta">3420 W Armitage Ave · 8-10 min à pied du logement · mer 20h-minuit · entrée gratuite</div>
+      <p>LE club blues authentique d'Avondale/Logan Square, fondé en 1984 par Tony Mangiullo (nommé en hommage à sa mère Rosa). Loin des circuits touristiques. Murs couverts de photos des grands bluesmen de Chicago.</p>
+      <p><strong>Pourquoi le mercredi :</strong> dernière soirée avant le départ pour New York. À 10 min à pied — retour facile à toute heure.</p>
+    </div>
+    <div class="fiche-tip">Arriver vers 20h30-21h après le dîner. Repartir vers 23h pour quelques heures de sommeil avant le départ à 3h45 pour l'aéroport.</div>
+  </div>
+
+  <!-- 5. MET -->
+  <div class="fiche-body" id="fiche-met" data-gdoc="https://docs.google.com/document/d/1nTHjwrmlKsMxg5dxLMckAeqzB6OWUnVUJpPtzccGH2I/edit">
+    <h2>The MET — Visite 3h</h2>
+    <div class="fiche-sub">Dimanche 26 juillet — après-midi · itinéraire optimisé, zéro aller-retour</div>
+    <p>Parcours conçu pour éviter les détours : rez-de-chaussée sud→nord, puis 1<sup>er</sup> étage est→ouest, retour au rez-de-chaussée nord pour finir.</p>
+    <h3>Rez-de-chaussée — aile sud &amp; centre</h3>
+    <ul>
+      <li><span class="fiche-time">0h00</span><strong>Oceanic Art</strong> (15 min) — Michael C. Rockefeller Wing. Masques et objets cérémoniels du Pacifique, une des ailes les plus saisissantes.</li>
+      <li><span class="fiche-time">0h15</span><strong>Musical Instruments</strong> (20 min) — salles 680-689. 5 000 ans d'instruments du monde entier.</li>
+      <li><span class="fiche-time">0h35</span><strong>Arms &amp; Armor</strong> (10 min) — salle 371. Chevaliers en armure, très photogénique.</li>
+      <li><span class="fiche-time">0h45</span><strong>☕ Pause</strong> (15 min) — Petrie Court Café, aile est.</li>
+    </ul>
+    <h3>1er étage — est vers ouest</h3>
+    <ul>
+      <li><span class="fiche-time">1h00</span><strong>European Paintings</strong> (35 min) — salles 600-644. La collection phare : Vermeer, Rembrandt, Caravage, El Greco, Bruegel. Ciblez 4-5 œuvres plutôt que tout voir.</li>
+      <li><span class="fiche-time">1h35</span><strong>Photographs</strong> (20 min) — salles 960-969. Cartier-Bresson, Dorothea Lange, Cindy Sherman.</li>
+      <li><span class="fiche-time">1h55</span><strong>American Wing</strong> (10 min) — salles 700-774. École de Hudson River, mobilier américain.</li>
+      <li><span class="fiche-time">2h05</span><strong>Asian Art / Astor Court</strong> (20 min) — salles 200-253. Le jardin chinois Ming, moment de calme garanti.</li>
+      <li><span class="fiche-time">2h25</span><strong>☕ Pause — Roof Garden</strong> (15 min) — vue panoramique sur Central Park (avril-nov).</li>
+    </ul>
+    <h3>Rez-de-chaussée — aile nord</h3>
+    <ul>
+      <li><span class="fiche-time">2h40</span><strong>Islamic Art</strong> (15 min) — salles 450-464. Mosaïques, céramiques, calligraphies. Somptueux pour finir.</li>
+      <li><span class="fiche-time">2h55</span><strong>Sortie</strong> — boutique si le temps le permet.</li>
+    </ul>
+    <div class="fiche-tip">En fin de visite : montez au Cantor Roof Garden Bar pour un verre avec vue sur Central Park. ⚠️ Dimanche, fermeture à 16h30.</div>
+  </div>
+
+  <!-- 6. FERRY -->
+  <div class="fiche-body" id="fiche-ferry" data-gdoc="https://docs.google.com/document/d/1_QKexoodRF2MHtrFyN9wHt0xQQDEJpO9D1BgHJhlbN0/edit">
+    <h2>🚢 Ferry Rockaway → Manhattan</h2>
+    <div class="fiche-sub">Mardi 28 juillet — soir · NYC Ferry (RWS – Rockaway Soundview)</div>
+    <div class="fiche-card">
+      <div class="card-h">Infos pratiques</div>
+      <p><strong>Départ :</strong> Beach 108th Street, Far Rockaway<br><strong>Arrivée :</strong> Stuyvesant Cove (East 20th St, Manhattan)<br><strong>Billet :</strong> 4,50 $ — pas de réservation nécessaire en semaine</p>
+    </div>
+    <h3>Horaires du soir</h3>
+    <ul>
+      <li><span class="fiche-time">18h21</span>→ Stuyvesant Cove à 19h40</li>
+      <li><span class="fiche-time">19h05</span>⭐ → Stuyvesant Cove à 20h24 <strong>(conseillé)</strong></li>
+      <li><span class="fiche-time">19h51</span>→ Wall St/Pier 11 uniquement (Stuyvesant non desservi)</li>
+      <li><span class="fiche-time">20h35</span>→ Wall St/Pier 11 uniquement (Stuyvesant non desservi)</li>
+    </ul>
+    <h3>Conseils pour profiter de la balade</h3>
+    <ul>
+      <li>🪑 Montez sur le <strong>pont supérieur extérieur</strong> dès l'embarquement — les meilleures places partent vite.</li>
+      <li>👀 Installez-vous <strong>côté gauche (bâbord)</strong> pour avoir la skyline de Manhattan face à vous.</li>
+      <li>📸 Sortez l'appareil dès Sunset Park : la skyline surgit avec le pont de Brooklyn et le Financial District en fond.</li>
+      <li>🌅 Le ferry de <strong>19h05</strong> est le plus beau : coucher de soleil à 20h16, navigation en pleine golden hour sur l'East River.</li>
+      <li>🧥 Prévoyez une petite veste — il peut faire frais sur le pont en soirée.</li>
+    </ul>
+  </div>
+
+</div>
+</div>
+
 <footer>
   <p>Bon voyage Eve &amp; Ichka &#127873;</p>
   <p style="margin-top:10px;font-size:12px;letter-spacing:1px">Chicago &middot; New York &middot; Juillet 2026</p>
 </footer>
 <script>
+// ── Thème clair / sombre (persistant, dégradé propre si stockage bloqué) ──
+function applyTheme(mode){
+  const light = mode === 'light';
+  document.body.classList.toggle('light', light);
+  const btn=document.getElementById('themeToggle');
+  if(btn) btn.textContent = light ? '☾' : '☀';
+  const meta=document.getElementById('themeColorMeta');
+  if(meta) meta.setAttribute('content', light ? '#f5f1e8' : '#0e0e16');
+}
+function toggleTheme(){
+  const now = document.body.classList.contains('light') ? 'dark' : 'light';
+  applyTheme(now);
+  try{ localStorage.setItem('voyage-theme', now); }catch(e){}
+}
+(function(){
+  let saved='dark';
+  try{ saved = localStorage.getItem('voyage-theme') || 'dark'; }catch(e){}
+  applyTheme(saved);
+})();
+
+// ── Service worker (mode hors-ligne + installation) ──
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+
+// ── Fiches intégrées (docs hors-ligne) ──
+function openFiche(id){
+  document.querySelectorAll('.fiche-body').forEach(f=>f.classList.remove('active'));
+  const f=document.getElementById('fiche-'+id);
+  if(!f)return;
+  f.classList.add('active');
+  document.getElementById('ficheGdoc').href=f.dataset.gdoc||'#';
+  const ov=document.getElementById('ficheOverlay');
+  ov.classList.add('open');ov.scrollTop=0;
+  document.body.classList.add('fiche-locked');
+}
+function closeFiche(){
+  document.getElementById('ficheOverlay').classList.remove('open');
+  document.body.classList.remove('fiche-locked');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFiche()});
+
 // ── Accordéon ──
 function tog(h){
   const block=h.closest('.day-block');
